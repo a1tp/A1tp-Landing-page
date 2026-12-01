@@ -6,6 +6,7 @@
   <title>Coffee Curing Software for TallyPrime | A1TP</title>
   <meta name="description" content="Manage weighment, QC, consignments, PR, grading, godown transfers and billing inside TallyPrime. Explore A1TP's coffee curing solution." />
   <meta name="theme-color" content="#193b31" />
+  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg" />
   <style>
     :root { --dark:#193b31; --darker:#112a23; --ink:#222b26; --muted:#6c756d; --olive:#62755c; --accent:#ad693e; --accent-light:#ebd2b9; --paper:#fbfaf6; --cream:#f5f1e7; --light:#eef1e9; --line:#e5e7df; --white:#fff; --shadow:0 22px 50px rgba(25,59,49,.10); }
     * { box-sizing: border-box; }
@@ -351,11 +352,14 @@
 
     /* Accessible forms and navigation should retain predictable alignment. */
     .nav { text-align:left; }
+    .logo-img { display:block; height:48px; width:auto; border-radius:9px; object-fit:contain; }
+    .footer-logo-img { display:block; height:54px; width:auto; border-radius:10px; margin:0 auto 10px; object-fit:contain; }
     .modal { background:#fff; text-align:left; }
     .modal .eyebrow { justify-content:flex-start; }
     .form-grid, .form-grid .field { text-align:left; }
 
     @media (max-width:760px) {
+      .logo-img { height:42px; }
       .container { padding-left:18px; padding-right:18px; }
       .section { padding:58px 0; }
       .hero { padding:48px 0 50px; }
@@ -409,7 +413,7 @@
 <body>
   <header class="topbar">
     <div class="container nav">
-      <a class="logo" href="#top" aria-label="A1TP home"><div class="logo-mark">A1</div><div><div class="logo-name">A1TP</div><span class="logo-desc">Business solutions for TallyPrime</span></div></a>
+      <a class="logo" href="#top" aria-label="A1TP home"><img class="logo-img" src="assets/a1tp-logo.png" alt="A1TP — TallyPrime" /></a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#how">How it works</a><a href="#features">Features</a><a href="#advances">Advances</a><a href="#faq">FAQs</a></nav>
       <label class="language-picker" for="siteLanguage" title="Website language"><span class="globe" aria-hidden="true">🌐</span><select id="siteLanguage" aria-label="Choose website language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option><option value="ml">മലയാളം</option></select></label>
       <button class="btn btn-primary desktop-cta" data-demo>Book a Free Demo <span class="arrow">↗</span></button>
@@ -515,7 +519,7 @@
 
     <section class="final" id="contact"><div class="container"><div class="eyebrow">Let's simplify your coffee operations</div><h2>Your coffee business deserves more than manual records.</h2><p>See how A1TP can bring your weighment, QC, consignment, grading and billing workflow together inside TallyPrime.</p><button class="btn btn-primary" data-demo>Book a Free Demo <span class="arrow">↗</span></button><a class="btn btn-dark-outline" href="https://wa.me/918277532188?text=Hello%20A1TP%2C%20I%20want%20to%20discuss%20your%20Coffee%20Curing%20Solution%20for%20TallyPrime." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span class="arrow">↗</span></a></div></section>
   </main>
-  <footer><div class="container"><div class="footer-grid"><div><div class="footer-brand">A1<span>TP</span></div><p class="footer-copy">Business Accounting Software Solutions<br>Smarter workflows. Less manual work. Better control.</p></div><div class="footer-links"><a href="#how">Workflow</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="https://wa.me/918277532188" target="_blank" rel="noopener noreferrer">WhatsApp: +91 82775 32188</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> A1TP. All rights reserved.</span><span>Concept website demo · Replace illustrative screens and testimonials before publishing.</span></div></div></footer>
+  <footer><div class="container"><div class="footer-grid"><div><div class="footer-brand"><img class="footer-logo-img" src="assets/a1tp-logo.png" alt="A1TP — TallyPrime" /></div><p class="footer-copy">Business Accounting Software Solutions<br>Smarter workflows. Less manual work. Better control.</p></div><div class="footer-links"><a href="#how">Workflow</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="https://wa.me/918277532188" target="_blank" rel="noopener noreferrer">WhatsApp: +91 82775 32188</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> A1TP. All rights reserved.</span><span>Concept website demo · Replace illustrative screens and testimonials before publishing.</span></div></div></footer>
   <div class="sticky-mobile-cta"><button class="btn btn-primary" data-demo>Book a Free Demo <span class="arrow">↗</span></button></div>
   <div class="modal-backdrop" id="modalBackdrop" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="demoTitle"><button class="close" id="closeModal" aria-label="Close dialog">×</button><div class="eyebrow">Talk to A1TP</div><h2 id="demoTitle">Book a free demo.</h2><p>Share a few details. The button will open WhatsApp with your enquiry ready to send.</p><form id="demoForm" class="form-grid"><div class="field"><label for="name">Your name *</label><input id="name" name="name" placeholder="Your name" required maxlength="100"></div><div class="field"><label for="business">Coffee curing / trading business</label><input id="business" name="business" placeholder="Company name (optional)" maxlength="120"></div><div class="field"><label for="location">Your location</label><input id="location" name="location" placeholder="e.g. Chikkamagaluru, Karnataka" maxlength="100"></div><div class="field"><label for="need">What would you like to see?</label><select id="need" name="need"><option>Full coffee curing solution</option><option>Weighment and QC</option><option>Consignment and PR</option><option>Billing and advances</option><option>Grading and godown transfers</option></select></div><button type="submit" class="btn btn-primary" style="width:100%">Continue on WhatsApp ↗</button><div class="form-note">No details are stored on this demo page. Your WhatsApp app opens so you can review and send the message.</div></form></div></div>
   <script>
