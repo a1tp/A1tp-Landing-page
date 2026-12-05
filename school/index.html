@@ -143,6 +143,26 @@
     .section-intro { max-width:720px; margin:0 auto 40px; }
     .section-intro .lead { margin-bottom:0; }
 
+    /* Problem vs Solution & 3 Accounting Pillars */
+    .ps-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:left; margin-bottom:40px; }
+    .ps-card { border:1px solid var(--line); border-radius:14px; padding:22px; background:#fff; display:flex; flex-direction:column; gap:12px; }
+    .ps-problem { font-size:12.5px; color:#8a3542; background:#fdf4f5; border:1px solid #f5dce0; border-radius:9px; padding:10px 12px; line-height:1.55; }
+    .ps-problem b { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:#a82436; margin-bottom:3px; }
+    .ps-solution { font-size:13px; color:#1e3a2f; background:#f2fbf7; border:1px solid #d1eee1; border-radius:9px; padding:11px 12px; line-height:1.55; flex:1; }
+    .ps-solution b { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.09em; color:var(--emerald); margin-bottom:3px; }
+
+    .pillar-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; text-align:left; }
+    .pillar-card { border:1px solid #d7e4ef; border-radius:16px; padding:26px 24px; background:#fbfdff; display:flex; flex-direction:column; }
+    .pillar-badge { display:inline-block; align-self:flex-start; font-size:10.5px; font-weight:850; letter-spacing:.09em; text-transform:uppercase; padding:5px 10px; border-radius:6px; background:#e8f4fd; color:var(--accent); margin-bottom:14px; }
+    .pillar-card h3 { font-family:Georgia,serif; font-weight:500; font-size:22px; margin:0 0 10px; line-height:1.25; }
+    .pillar-card p { font-size:13.5px; color:var(--muted); margin:0 0 14px; line-height:1.68; }
+    .journal-box { margin-top:auto; border:1px solid #dce7f1; border-radius:10px; background:#fff; padding:12px 13px; font-size:12px; line-height:1.6; color:var(--dark); }
+    .journal-box .j-step { display:block; font-size:10.5px; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-top:6px; }
+    .journal-box .j-step:first-child { margin-top:0; }
+    .pillar-list { list-style:none; padding:0; margin:auto 0 0; border-top:1px solid #e4edf5; padding-top:12px; }
+    .pillar-list li { font-size:12.5px; color:#33495e; margin:7px 0; line-height:1.5; }
+    .pillar-list li::before { content:'✓'; color:var(--emerald); font-weight:900; margin-right:8px; }
+
     /* 12-Module Grid */
     .mod-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:left; }
     .mod-card { border:1px solid var(--line); border-radius:14px; padding:24px; background:#fff; transition:transform .2s, box-shadow .2s, border-color .2s; }
@@ -233,7 +253,7 @@
     .sticky-mobile-cta { display:none; }
 
     @media (max-width:980px) {
-      .mod-grid, .gallery-grid { grid-template-columns:repeat(2,1fr); }
+      .mod-grid, .gallery-grid, .ps-grid, .pillar-grid { grid-template-columns:repeat(2,1fr); }
       .dark-showcase, .marks-preview-wrap { grid-template-columns:1fr; }
     }
     @media (max-width:760px) {
@@ -250,7 +270,7 @@
       .trust-grid { grid-template-columns:1fr; }
       .trust-item { border-right:0; border-bottom:1px solid var(--line); justify-content:flex-start; }
       .trust-item:last-child { border-bottom:0; }
-      .mod-grid, .tab-cols, .theme-grid, .gallery-grid { grid-template-columns:1fr; }
+      .mod-grid, .tab-cols, .theme-grid, .gallery-grid, .ps-grid, .pillar-grid { grid-template-columns:1fr; }
       .tab-panel { padding:22px 18px; }
       .sticky-mobile-cta { display:block; position:fixed; bottom:0; left:0; right:0; z-index:38; background:#fff; padding:10px 18px; box-shadow:0 -7px 22px rgba(22,53,84,.1); }
       .sticky-mobile-cta .btn { display:flex; width:100%; min-height:44px; }
@@ -283,10 +303,10 @@
     <div class="container nav">
       <a class="logo" href="../" aria-label="A1TP home"><img class="logo-img" src="../assets/a1tp-logo.png" alt="A1TP — TallyPrime" /></a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#modules">Modules</a>
+        <a href="#why-a1tp">Why A1TP</a>
+        <a href="#modules">Features</a>
         <a href="#workflows">Deep Dive</a>
         <a href="#screens">Screenshots</a>
-        <a href="#dark-mode">Dark Mode Data</a>
         <a href="#faq">FAQs</a>
         <a href="../" class="module-switch">← Coffee Curing</a>
       </nav>
@@ -306,10 +326,10 @@
           <a href="#modules" class="btn btn-outline">Explore All 12 Modules <span class="arrow">↓</span></a>
         </div>
         <div class="hero-proof">
-          <span>2-Menu Root Portal</span>
-          <span>F4 Sibling Consolidated Pending</span>
+          <span>Accrual-Based Fee Accounting</span>
+          <span>Zero External Sync</span>
+          <span>100% Audit-Ready Books</span>
           <span>21 Branded Print Reports</span>
-          <span>1-Click Setup & Security</span>
         </div>
 
         <div class="hero-shot-wrap">
@@ -330,91 +350,171 @@
 
     <div class="trust-strip">
       <div class="container trust-grid">
-        <div class="trust-item"><div class="trust-icon">⚡</div><div><b>1-Click Setup & Root Portal</b><span>Auto-creates environment, ledgers, classes & vouchers</span></div></div>
-        <div class="trust-item"><div class="trust-icon">F4</div><div><b>Family / Sibling Pending View</b><span>Available inside all 4 Pending Fee Reports</span></div></div>
-        <div class="trust-item"><div class="trust-icon">🖨</div><div><b>21 Branded A4 Print Reports</b><span>Institution letterhead, clean margins & hidden shortcut bars</span></div></div>
+        <div class="trust-item"><div class="trust-icon">⇄</div><div><b>Zero External Sync</b><span>Runs natively inside TallyPrime—no bridge tools or Excel re-entry</span></div></div>
+        <div class="trust-item"><div class="trust-icon">₹</div><div><b>Accrual-Based Accounting</b><span>Tracks Total Billed, Total Collected & Exact Pending Dues live</span></div></div>
+        <div class="trust-item"><div class="trust-icon">✓</div><div><b>100% Audit-Ready Books</b><span>Balance Sheet, P&L & Receivables always ready for your CA / Auditor</span></div></div>
       </div>
     </div>
+
+    <section class="section" id="why-a1tp">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow">The Problem & Our Solution</div>
+          <h2>Why schools switch from separate ERPs & spreadsheets.</h2>
+          <p class="lead">Most schools struggle with double data entry, unclear pending fees, and audit delays. A1TP solves these everyday headaches directly inside TallyPrime.</p>
+        </div>
+
+        <div class="ps-grid">
+          <div class="ps-card">
+            <div class="ps-problem"><b>Common Problem 01</b>Using a separate web/mobile school ERP and manually re-entering or importing fees into Tally every month—causing mismatches and sync errors.</div>
+            <div class="ps-solution"><b>A1TP Solution</b>Built natively inside TallyPrime. Every admission, demand, receipt, uniform bill & bus expense posts live into your books with zero external sync.</div>
+          </div>
+          <div class="ps-card">
+            <div class="ps-problem"><b>Common Problem 02</b>Recording only cash when parents pay, making it hard to know Total Fees Billed or Exact Pending Dues by student, class, or fee head.</div>
+            <div class="ps-solution"><b>A1TP Solution</b>True Accrual-Based ERP: raises Fee Demands first and adjusts Fee Receipts against pending bills automatically.</div>
+          </div>
+          <div class="ps-card">
+            <div class="ps-problem"><b>Common Problem 03</b>Scrambling at year-end to reconcile fees, bank books, uniform stock, and receivables for the school's CA or Trust Auditor.</div>
+            <div class="ps-solution"><b>A1TP Solution</b>100% Audit-Ready Accounting: every entry creates standard TallyPrime vouchers so Balance Sheet, Income & Expenditure, and Stock are always ready.</div>
+          </div>
+          <div class="ps-card">
+            <div class="ps-problem"><b>Common Problem 04</b>Re-typing parent details for siblings and manually adding up family dues across different classes.</div>
+            <div class="ps-solution"><b>A1TP Solution</b>Sibling Auto-Fill copies family & bus details in one step, and pressing F4 in any pending report shows total Family / Sibling dues.</div>
+          </div>
+          <div class="ps-card">
+            <div class="ps-problem"><b>Common Problem 05</b>Preparing marks cards, TCs, uniform sizes, and bus diesel mileage logs in separate Word/Excel files.</div>
+            <div class="ps-solution"><b>A1TP Solution</b>Built-in 3-Theme A4 Marks Cards, controlled Promotion & TC printing, 3-Level Uniforms/Books Stock Tree, and automatic KM/L diesel mileage.</div>
+          </div>
+          <div class="ps-card">
+            <div class="ps-problem"><b>Common Problem 06</b>Worrying about staff accidentally deleting/back-dating receipts or posting entries into the wrong Tally company.</div>
+            <div class="ps-solution"><b>A1TP Solution</b>Role-based delete & back-date locks, 7 color-coded vouchers, plus an isolated Dark-Mode UI for separate extra Tally company data.</div>
+          </div>
+        </div>
+
+        <div class="section-intro" style="margin-bottom:28px">
+          <div class="eyebrow">Built on Proper Accounting Standards</div>
+          <h2>Three foundations that make A1TP different.</h2>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <span class="pillar-badge">01 · Accrual-Based ERP</span>
+            <h3>Fee Demand + Receipt Accounting</h3>
+            <p>Instead of only recording cash when a parent pays, A1TP raises a Fee Demand first and adjusts receipts against each student's pending bill.</p>
+            <div class="journal-box">
+              <span class="j-step">1. Fee Demand Raised (Receivable)</span>
+              Dr. Student Ledger<br>Cr. Tuition, Transport, Food & Activity Income
+              <span class="j-step">2. Parent Pays (Receipt Adjustment)</span>
+              Dr. Cash / Bank<br>Cr. Student Ledger
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">02 · Zero External Sync</span>
+            <h3>Built Natively Inside TallyPrime</h3>
+            <p>No separate web ERP to export from and no monthly reconciliation headaches. Your school office and accounts team work on the exact same live data.</p>
+            <ul class="pillar-list">
+              <li>Admissions, demands & receipts post live</li>
+              <li>Uniform bills & bus diesel expenses post live</li>
+              <li>No bridge software or Excel re-entry</li>
+              <li>Zero sync failures or duplicate work</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">03 · CA & Trust Ready</span>
+            <h3>100% Audit-Ready Accounting</h3>
+            <p>Every transaction creates standard TallyPrime vouchers (Demand, Receipt, Uniform Bill, Transport Expense, Concession) under proper Ledgers & Groups.</p>
+            <ul class="pillar-list">
+              <li>Live Balance Sheet & Income/Expenditure (P&L)</li>
+              <li>Up-to-date Cash Book & Bank Book</li>
+              <li>Accurate Uniform & Books Stock Summary</li>
+              <li>Exact Student Receivables ready for CA anytime</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="modules">
       <div class="container">
         <div class="section-intro">
-          <div class="eyebrow">12 Complete Customizations</div>
-          <h2>Everything a modern school runs—inside TallyPrime.</h2>
-          <p class="lead">Built end-to-end for school offices, accountants, and principals with keyboard hotkeys, color-coded screens, and zero duplicate accounting.</p>
+          <div class="eyebrow">All 12 Features · Simple & Practical</div>
+          <h2>Everything a school office needs—in plain, simple steps.</h2>
+          <p class="lead">Every daily school task is organized into clear, color-coded TallyPrime screens with keyboard shortcuts so your staff can work faster with zero confusion.</p>
         </div>
 
         <div class="mod-grid">
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">01</span><h3>2-Menu Root Portal & Boxed Command Center</h3></div>
-            <p>Dedicated startup portal (School Management / Gateway of Tally) featuring a color-coded boxed dashboard, fast keyboard hotkeys, and a 1-click switch to standard Gateway of Tally.</p>
-            <div class="mod-tags"><span>Startup Portal</span><span>Keyboard Hotkeys</span><span>1-Click Switch</span></div>
+            <div class="mod-head"><span class="mod-num">01</span><h3>Simple Startup Portal & Dashboard</h3></div>
+            <p>Open TallyPrime directly into a clean boxed School Command Center with keyboard shortcuts—and switch back to the standard Gateway of Tally in 1 click.</p>
+            <div class="mod-tags"><span>2-Menu Portal</span><span>Keyboard Hotkeys</span><span>1-Click Switch</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">02</span><h3>Student & Family Master with Sibling Auto-Fill</h3></div>
-            <p>New Admission General Register (Phone Call / Personal Visit tracking with 1-click confirmation to Master Ledger), Sibling Auto-Fill & Family Linking, Historical Admission Dates, SATS & PEN numbers, duplicate prevention (Name + Father + Mobile), and an instant <strong>Generate Fee Demand Now? (Yes/No)</strong> prompt on save.</p>
-            <div class="mod-tags"><span>Sibling Auto-Fill</span><span>SATS & PEN</span><span>Duplicate Prevention</span><span>Current / TC / Cancelled</span></div>
+            <div class="mod-head"><span class="mod-num">02</span><h3>Fast Admissions & Sibling Auto-Fill</h3></div>
+            <p>Track phone/walk-in enquiries, convert to student records in 1 click, auto-fill parent & bus details for siblings, block duplicate entries, store SATS & PEN numbers, and raise fee demands right on save.</p>
+            <div class="mod-tags"><span>Sibling Auto-Fill</span><span>SATS & PEN</span><span>No Duplicates</span><span>Current / TC / Cancelled</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">03</span><h3>Automated Term-Wise Fee Allocation (1–4 Terms)</h3></div>
-            <p>Configure per-student Annual School Fee & Term Split (1–4 Terms) with live Per-Term preview. Grade-wise Bulk & Single-Student Demand generation splits recurring fees (School, Bus & Food) across terms while keeping one-time fees (Activity/Sports & Admission) un-split.</p>
-            <div class="mod-tags"><span>1–4 Term Split</span><span>Bulk & Single Demand</span><span>Recurring vs 1-Time</span></div>
+            <div class="mod-head"><span class="mod-num">03</span><h3>Automatic Term-Wise Fee Bills (1–4 Terms)</h3></div>
+            <p>Set annual fees per student and split recurring fees (School, Bus & Food) across 1–4 terms automatically, while keeping one-time fees (Admission & Activity) un-split.</p>
+            <div class="mod-tags"><span>1–4 Term Split</span><span>Class-Wise Bulk Demand</span><span>Live Per-Term Preview</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">04</span><h3>Express Fee Collection & Head-Wise Receipts</h3></div>
-            <p>Omnisearch by Student Name, Admission No, Family ID, Father Name or Mobile. Auto-fills breakup from demand including dedicated Food Fee, Tuition, Transport, Exam/Annual, Activity & Admission heads, Admin-Authorized Discounts, separate Cash & Bank/UPI/Cheque templates, and Parent + Office Copy printouts with SATS & PEN No.</p>
+            <div class="mod-head"><span class="mod-num">04</span><h3>30-Second Fee Collection & Receipts</h3></div>
+            <p>Find any student by name, admission no, family ID, father's name, or mobile. Collect Cash or Bank/UPI/Cheque with auto-filled fee heads (including Food Fee), authorized discounts, and Parent + Office copies.</p>
             <div class="mod-tags"><span>Omnisearch</span><span>Dedicated Food Fee</span><span>Cash & Bank/UPI</span><span>Parent + Office Copy</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">05</span><h3>F4 Family / Sibling Consolidated Pending Report</h3></div>
-            <p>One-click <strong>F4: Family / Sibling</strong> consolidated pending fee view available inside all 4 Pending Fee Reports (Grade-Wise Pending, Defaulters Radar, Head-Wise Outstanding & Transport Outstanding)—grouping siblings by Family ID with total dues and Enter drill-down.</p>
-            <div class="mod-tags"><span>F4 Across 4 Reports</span><span>Family ID Grouping</span><span>Enter Drill-Down</span></div>
+            <div class="mod-head"><span class="mod-num">05</span><h3>One-Click Family / Sibling Dues (F4)</h3></div>
+            <p>Press <strong>F4</strong> inside any of the 4 Pending Fee Reports to see combined dues for all siblings in a family—and press Enter to drill down to each child.</p>
+            <div class="mod-tags"><span>F4 Across 4 Reports</span><span>Family ID Grouping</span><span>Instant Drill-Down</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">06</span><h3>Uniforms & Books 3-Level Smart Inventory Tree</h3></div>
-            <p>6 Main Stock Groups with Size-Wise Uniforms & Shoes (Sizes 22–40, S–XL / Shoe Sizes 1–10), 3-Level Grade-Wise to Subject-Wise Textbooks (Class 1–12), and Notebooks, Bags & Tie/Belt. Includes recursive Enter drill-down, F7 Purchase, Alt+F7 Alteration, F5 Student Issue, F9 Grade Bulk Issue & F10 Register.</p>
-            <div class="mod-tags"><span>Size 22–40 / S–XL</span><span>Class 1–12 Books</span><span>F9 Bulk Issue</span></div>
+            <div class="mod-head"><span class="mod-num">06</span><h3>Uniforms & Books Stock Management</h3></div>
+            <p>Track uniforms & shoes by exact size (22–40, S–XL, Shoes 1–10) and textbooks by Class (1–12) and Subject—with easy stock purchase, single student billing, and class-wise bulk issue.</p>
+            <div class="mod-tags"><span>Size-Wise Uniforms</span><span>Class 1–12 Books</span><span>F9 Bulk Issue</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">07</span><h3>Exams, 3-Theme A4 Marks Card & Promotion / TC</h3></div>
-            <p>Grade-Wise Exams Hub (F4 All Students, F5 Subject Master, F8 Load Default Subjects, F6 Marks Entry with auto Total, %, Grade A+ to F & <em>PASSED WITH DISTINCTION</em> for 75%+), 3-Theme A4 Marks Cards, Marks-Verified Promotion (F9/F10) with duplicate-promotion lock, and Transfer to Other School (Alt+F9) with F7 Print TC.</p>
-            <div class="mod-tags"><span>3 A4 Themes</span><span>75%+ Distinction</span><span>Promotion Lock</span><span>F7 Print TC</span></div>
+            <div class="mod-head"><span class="mod-num">07</span><h3>Exams, A4 Marks Cards, Promotion & TC</h3></div>
+            <p>Enter subject marks with automatic totals, percentage, Grade A+ to F, and Distinction (75%+). Print 3-theme A4 Marks Cards, promote verified students safely, and print TCs in 1 click.</p>
+            <div class="mod-tags"><span>3 A4 Themes</span><span>75%+ Distinction</span><span>Duplicate Promotion Lock</span><span>F7 Print TC</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">08</span><h3>Transport Fleet, AM/PM Timings & Diesel Mileage</h3></div>
-            <p>Route, Stop & Vehicle setup with Student Pickup & Drop Timings (AM/PM), Transport Outstanding report with Route & Mobile, Bus Maintenance & Diesel Expense Register with automatic KM Run & KM/L mileage calculation, plus Diesel Indent/Requisition tracking.</p>
+            <div class="mod-head"><span class="mod-num">08</span><h3>School Bus Timings & Diesel Mileage</h3></div>
+            <p>Manage routes, stops, vehicles, and AM/PM pickup-drop timings. Track bus maintenance, diesel indents, and automatic KM Run & KM/L mileage per bus.</p>
             <div class="mod-tags"><span>AM/PM Timings</span><span>Auto KM/L Mileage</span><span>Diesel Indent</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">09</span><h3>Universal Branded Print Letterhead (All 21 Reports)</h3></div>
-            <p>Professional institution letterhead banner, academic session & date header, clean A4 print margins, and automatic hiding of screen-only shortcut bars across every one of the 21 module report printouts.</p>
-            <div class="mod-tags"><span>21 Print Reports</span><span>Clean A4 Margins</span><span>Auto-Hide Shortcuts</span></div>
+            <div class="mod-head"><span class="mod-num">09</span><h3>Branded Print Letterhead on All 21 Reports</h3></div>
+            <p>Every report and receipt prints neatly on A4 with your school letterhead, academic session, clean margins, and screen-only shortcut bars hidden automatically.</p>
+            <div class="mod-tags"><span>21 Print Reports</span><span>School Letterhead</span><span>Clean A4 Print</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">10</span><h3>Executive Reports, Excel Exports & Ctrl+F</h3></div>
-            <p>Red / Amber / Green fee status coding, Grade-Wise Pending & Consolidated Summary (1-Click Excel Export), Parent Mobile Directory with 1-click update, F4 Exact Receipt Search, Current/Transferred/Cancelled reports, Year-Wise History, Housekeeping Staff Group, Principal Dashboard, Payment Reminders & native Ctrl+F filtering.</p>
-            <div class="mod-tags"><span>Red/Amber/Green</span><span>1-Click Excel</span><span>Principal Dashboard</span><span>Native Ctrl+F</span></div>
+            <div class="mod-head"><span class="mod-num">10</span><h3>Principal Dashboard & 1-Click Excel</h3></div>
+            <p>See Red/Amber/Green fee status, recovery %, parent mobile directory, exact receipt number search, year-wise history, and export reports to Excel—with TallyPrime's native Ctrl+F search everywhere.</p>
+            <div class="mod-tags"><span>Red / Amber / Green</span><span>1-Click Excel</span><span>Principal Dashboard</span><span>Native Ctrl+F</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">11</span><h3>7 Distinct Color-Coded ERP Voucher UIs</h3></div>
-            <p>Each of the 7 module vouchers has its own signature Header Banner, Metadata Strip, Pastel Tinted Canvas & Status Footer so operators never confuse Fee Receipts, Demands, Uniform Bills, or Transport Expenses.</p>
-            <div class="mod-tags"><span>7 Signature Themes</span><span>Zero Entry Confusion</span></div>
+            <div class="mod-head"><span class="mod-num">11</span><h3>7 Color-Coded Vouchers</h3></div>
+            <p>Each voucher type (Fee Receipt, Cash Receipt, Demand, Uniform Bill, Purchase, Transport Expense, Concession) has its own distinct color theme so staff never make wrong entries.</p>
+            <div class="mod-tags"><span>7 Distinct Colors</span><span>Error-Free Entry</span></div>
           </article>
 
           <article class="mod-card">
-            <div class="mod-head"><span class="mod-num">12</span><h3>Role-Based Security Controls & 1-Click Setup</h3></div>
-            <p>Protect school accounts with role-based restrictions against unauthorized receipt deletion or back-dating, paired with 1-Click Environment, Ledger, Class & Voucher Type setup for rapid deployment.</p>
-            <div class="mod-tags"><span>No Unauthorized Delete</span><span>Back-Date Lock</span><span>1-Click Setup</span></div>
+            <div class="mod-head"><span class="mod-num">12</span><h3>Receipt Security & 1-Click Setup</h3></div>
+            <p>Block unauthorized staff from deleting or back-dating fee receipts, and set up your entire school environment, ledgers, classes, and voucher types in 1 click.</p>
+            <div class="mod-tags"><span>Delete & Back-Date Lock</span><span>Role Security</span><span>1-Click Setup</span></div>
           </article>
         </div>
       </div>
