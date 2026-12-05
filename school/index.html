@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1TP School Management Suite for TallyPrime (Advanced Edition)</title>
+  <meta name="description" content="Complete School Management Suite inside TallyPrime: Student & Family Master, Term-Wise Fees, F4 Sibling Pending Reports, 3-Level Uniforms & Books Inventory, 3-Theme A4 Marks Cards, Transport Mileage, and Separate Data Dark Mode." />
+  <meta name="theme-color" content="#163554" />
+  <link rel="icon" type="image/jpeg" href="../assets/favicon.jpg" />
+  <style>
+    :root {
+      --dark:#163554;
+      --darker:#0f243a;
+      --ink:#1d2833;
+      --muted:#606d7a;
+      --accent:#0f7fd4;
+      --accent-dark:#0b66ac;
+      --gold:#b8862b;
+      --emerald:#1f7a53;
+      --burgundy:#7d263d;
+      --line:#e5ebf0;
+      --soft:#f7fafc;
+      --white:#ffffff;
+      --shadow:0 22px 50px rgba(22,53,84,.09);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:85px; background:#fff; }
+    body { margin:0; font-family:"Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif; color:var(--ink); background:#fff; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+    button, input, textarea, select { font:inherit; }
+    button { cursor:pointer; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #6cb8f5; outline-offset:3px; }
+    .container { width:100%; max-width:1170px; margin-inline:auto; padding-inline:24px; }
+    .eyebrow { display:inline-flex; align-items:center; justify-content:center; gap:9px; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+    .eyebrow::before { content:""; width:20px; height:1px; background:currentColor; }
+    h1,h2,h3,p { margin-top:0; }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; letter-spacing:-.03em; font-weight:500; color:var(--dark); }
+    h1 { font-size:clamp(38px,5vw,64px); line-height:1.1; margin-bottom:20px; }
+    h2 { font-size:clamp(31px,3.8vw,46px); line-height:1.18; margin-bottom:15px; }
+    h3 { font-size:18px; letter-spacing:-.02em; color:var(--dark); }
+    p { line-height:1.75; }
+    .lead { color:var(--muted); font-size:17px; line-height:1.78; max-width:720px; margin-left:auto; margin-right:auto; }
+    .btn { border:1px solid transparent; display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 22px; min-height:48px; border-radius:9px; font-size:14px; font-weight:750; transition:transform .2s, background .2s, box-shadow .2s; white-space:nowrap; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:var(--accent); color:#fff; box-shadow:0 9px 22px rgba(15,127,212,.22); }
+    .btn-primary:hover { background:var(--accent-dark); }
+    .btn-outline { border-color:#c6d5e3; background:#fff; color:var(--dark); }
+    .btn-outline:hover { background:#f3f8fc; }
+    .arrow { font-size:18px; line-height:0; }
+
+    /* Topbar */
+    .topbar { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.97); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; justify-content:space-between; min-height:78px; gap:18px; }
+    .logo { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .logo-img { display:block; height:48px; width:auto; border-radius:9px; object-fit:contain; }
+    .nav-links { display:flex; align-items:center; gap:26px; margin-left:auto; }
+    .nav-links a { font-size:13px; font-weight:700; color:#455566; transition:color .2s; }
+    .nav-links a:hover { color:var(--accent); }
+    .nav-links a.module-switch { padding:6px 12px; border:1px solid #d7e3ee; border-radius:99px; font-size:12px; color:var(--dark); background:#f7fafc; }
+    .nav-links a.module-switch:hover { border-color:var(--accent); color:var(--accent); }
+    .nav .btn { min-height:42px; padding:10px 17px; font-size:12px; }
+    .nav-menu { display:none; width:42px; height:42px; border:1px solid var(--line); background:#fff; border-radius:8px; color:var(--dark); font-size:22px; }
+
+    /* Hero */
+    .hero { padding:72px 0 64px; text-align:center; }
+    .hero-inner { max-width:920px; margin:0 auto; }
+    .hero h1 em { font-style:normal; color:var(--accent); }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:26px; }
+    .hero-proof { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin-top:24px; color:#4c6073; font-size:12px; font-weight:650; }
+    .hero-proof span::before { content:'✓'; color:var(--emerald); margin-right:7px; font-weight:900; }
+
+    /* Command Center Mockup */
+    .mock-wrap { max-width:740px; width:100%; margin:38px auto 0; }
+    .mock { background:#fff; border:1px solid #dce6ef; border-radius:16px; overflow:hidden; box-shadow:0 28px 65px rgba(22,53,84,.14); text-align:left; }
+    .mock-top { background:var(--dark); color:#fff; display:flex; align-items:center; justify-content:space-between; padding:13px 18px; gap:10px; flex-wrap:wrap; }
+    .mock-top strong { font-size:12px; letter-spacing:.04em; }
+    .mock-top span { font-size:10px; color:#b8d3eb; font-weight:700; }
+    .mock-portal { display:flex; gap:8px; padding:12px 18px; background:#f4f8fc; border-bottom:1px solid var(--line); flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .portal-pills { display:flex; gap:7px; flex-wrap:wrap; }
+    .portal-pill { font-size:11px; font-weight:750; padding:6px 11px; border-radius:6px; border:1px solid #d3e1ee; background:#fff; color:var(--dark); }
+    .portal-pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .hotkey-hint { font-size:10px; color:#64788c; font-weight:700; }
+    .mock-tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:16px 18px; }
+    .tile { border:1px solid #e3ebf2; border-radius:10px; padding:13px; background:#fff; border-top:3px solid var(--accent); }
+    .tile.t-emerald { border-top-color:var(--emerald); }
+    .tile.t-gold { border-top-color:var(--gold); }
+    .tile.t-burgundy { border-top-color:var(--burgundy); }
+    .tile.t-purple { border-top-color:#6946b8; }
+    .tile.t-dark { border-top-color:#263238; }
+    .tile small { display:block; font-size:10px; font-weight:800; color:#6e8091; text-transform:uppercase; letter-spacing:.08em; }
+    .tile strong { display:block; font-size:13px; color:var(--dark); margin-top:4px; }
+    .tile span { display:block; font-size:11px; color:var(--muted); margin-top:4px; line-height:1.45; }
+    .mock-status-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:11px 18px; border-top:1px solid var(--line); background:#fafcfe; font-size:11px; color:#5b6f82; }
+    .mock-status-bar b { color:var(--emerald); }
+    .mock-disclaimer { text-align:center; font-size:11px; color:#7c8c9c; margin-top:10px; }
+
+    /* Trust Strip */
+    .trust-strip { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .trust-grid { display:grid; grid-template-columns:repeat(3,1fr); max-width:1050px; margin:0 auto; }
+    .trust-item { display:flex; align-items:center; justify-content:center; gap:13px; padding:22px 18px; border-right:1px solid var(--line); text-align:left; }
+    .trust-item:last-child { border-right:0; }
+    .trust-icon { width:38px; height:38px; flex:0 0 38px; border:1px solid #dce6ef; border-radius:50%; display:grid; place-items:center; color:var(--accent); font-weight:800; }
+    .trust-item b { display:block; font-size:13px; color:var(--dark); }
+    .trust-item span { display:block; font-size:11px; color:var(--muted); margin-top:3px; }
+
+    /* Sections */
+    .section { padding:84px 0; text-align:center; border-top:1px solid var(--line); }
+    .section-intro { max-width:720px; margin:0 auto 40px; }
+    .section-intro .lead { margin-bottom:0; }
+
+    /* 12-Module Grid */
+    .mod-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:left; }
+    .mod-card { border:1px solid var(--line); border-radius:14px; padding:24px; background:#fff; transition:transform .2s, box-shadow .2s, border-color .2s; }
+    .mod-card:hover { transform:translateY(-3px); box-shadow:0 16px 34px rgba(22,53,84,.07); border-color:#c9dced; }
+    .mod-head { display:flex; align-items:center; gap:11px; margin-bottom:12px; }
+    .mod-num { width:34px; height:34px; flex:0 0 34px; border-radius:9px; background:#eef6fd; color:var(--accent); display:grid; place-items:center; font-size:12px; font-weight:850; }
+    .mod-card h3 { margin:0; font-size:16px; line-height:1.35; }
+    .mod-card p { font-size:13px; color:var(--muted); margin:0 0 12px; line-height:1.68; }
+    .mod-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .mod-tags span { font-size:11px; font-weight:700; color:var(--dark); background:#f5f9fc; border:1px solid #e1ebf3; padding:4px 9px; border-radius:99px; }
+
+    /* Deep-Dive Tabs */
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:26px; }
+    .tab-btn { padding:11px 16px; border-radius:9px; border:1px solid #cddae6; background:#fff; color:var(--dark); font-size:13px; font-weight:750; transition:all .2s; }
+    .tab-btn.active { background:var(--dark); color:#fff; border-color:var(--dark); }
+    .tab-panel { max-width:940px; margin:0 auto; border:1px solid var(--line); border-radius:16px; padding:32px; box-shadow:var(--shadow); text-align:left; background:#fff; }
+    .tab-kicker { font-size:11px; font-weight:850; letter-spacing:.13em; text-transform:uppercase; color:var(--accent); }
+    .tab-panel h3 { font-family:Georgia,serif; font-weight:500; font-size:27px; margin:10px 0 12px; }
+    .tab-panel > p { color:var(--muted); font-size:14px; margin-bottom:18px; }
+    .tab-cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .tab-item { border:1px solid #e8eff5; border-radius:10px; padding:15px 16px; background:#fbfdff; }
+    .tab-item b { display:block; font-size:13px; color:var(--dark); margin-bottom:5px; }
+    .tab-item span { display:block; font-size:12.5px; color:var(--muted); line-height:1.6; }
+
+    /* Marks Card Themes + 7 Voucher Themes */
+    .theme-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:960px; margin:0 auto; }
+    .theme-card { border:1px solid var(--line); border-radius:14px; padding:24px 20px; text-align:center; background:#fff; }
+    .theme-swatch { height:10px; border-radius:99px; margin-bottom:16px; }
+    .sw-navy { background:linear-gradient(90deg, #163554 70%, #c89b3c 100%); }
+    .sw-emerald { background:linear-gradient(90deg, #166534 70%, #34d399 100%); }
+    .sw-burgundy { background:linear-gradient(90deg, #7d263d 70%, #d4a373 100%); }
+    .theme-key { display:inline-block; font-size:11px; font-weight:850; padding:4px 10px; border-radius:6px; background:#f2f6fa; color:var(--dark); margin-bottom:10px; }
+    .theme-card h3 { margin:0 0 8px; font-size:18px; }
+    .theme-card p { font-size:13px; color:var(--muted); margin:0; }
+
+    .voucher-strip { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:960px; margin:26px auto 0; }
+    .v-pill { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; border:1px solid var(--line); font-size:12px; font-weight:750; color:var(--dark); background:#fff; }
+    .v-dot { width:11px; height:11px; border-radius:50%; flex-shrink:0; }
+
+    /* Dark Mode Separate Data Showcase */
+    .dark-showcase { max-width:960px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; text-align:left; }
+    .dark-preview { background:#111820; color:#f1f5f9; border-radius:16px; overflow:hidden; border:1px solid #263445; box-shadow:0 24px 55px rgba(15,23,42,.22); }
+    .dark-banner { background:#1e293b; color:#38bdf8; font-family:Consolas, monospace; font-size:11px; font-weight:800; padding:11px 16px; border-bottom:1px solid #334155; text-align:center; letter-spacing:.04em; }
+    .dark-body { padding:20px; }
+    .dark-row { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border:1px solid #253344; border-radius:8px; margin-bottom:9px; background:#16202b; font-size:12px; }
+    .dark-row span { color:#94a3b8; }
+    .dark-row b { color:#f8fafc; }
+    .dark-print-badge { margin-top:14px; padding:11px 14px; border-radius:8px; background:#ffffff; color:#163554; font-size:11.5px; font-weight:750; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .check-list { list-style:none; padding:0; margin:18px 0 0; }
+    .check-list li { font-size:14px; color:#3f5163; margin:12px 0; line-height:1.6; display:flex; align-items:flex-start; gap:10px; }
+    .check-list li::before { content:'✓'; display:inline-grid; place-items:center; flex:0 0 22px; height:22px; background:#e7f4ee; border-radius:50%; color:var(--emerald); font-weight:900; font-size:12px; margin-top:2px; }
+
+    /* FAQs */
+    .faq-wrap { max-width:820px; margin:0 auto; text-align:left; }
+    .faq-item { border-bottom:1px solid var(--line); }
+    .faq-q { width:100%; background:transparent; border:0; text-align:left; padding:18px 4px; display:flex; justify-content:space-between; gap:16px; align-items:center; color:var(--dark); font-size:15px; font-weight:750; }
+    .faq-q span:last-child { border:1px solid #d4e1ec; border-radius:50%; width:27px; height:27px; display:grid; place-items:center; flex:0 0 27px; font-size:19px; font-weight:400; color:var(--accent); }
+    .faq-a { display:none; padding:0 24px 18px 4px; font-size:13.5px; line-height:1.8; color:var(--muted); }
+    .faq-item.open .faq-a { display:block; }
+    .faq-item.open .faq-q span:last-child { background:#eef6fd; }
+
+    /* Final CTA & Footer */
+    .final { padding:80px 0; text-align:center; border-top:1px solid var(--line); }
+    .final .eyebrow::before { display:none; }
+    .final h2 { max-width:720px; margin:12px auto 14px; }
+    .final p { max-width:620px; margin:0 auto 26px; color:var(--muted); }
+    .final .btn { margin:0 5px 8px; }
+    footer { border-top:1px solid var(--line); padding:42px 0 30px; text-align:center; }
+    .footer-logo-img { display:block; height:52px; width:auto; border-radius:10px; margin:0 auto 10px; object-fit:contain; }
+    .footer-copy { color:var(--muted); font-size:12.5px; margin:0 0 18px; }
+    .footer-links { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; padding-bottom:24px; border-bottom:1px solid var(--line); }
+    .footer-links a { font-size:12.5px; font-weight:700; color:var(--dark); }
+    .footer-links a:hover { color:var(--accent); }
+    .footer-bottom { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; padding-top:20px; color:#778899; font-size:11.5px; }
+
+    /* Modal */
+    .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(15,36,58,.72); z-index:99; align-items:center; justify-content:center; padding:18px; }
+    .modal-backdrop.show { display:flex; }
+    .modal { background:#fff; width:100%; max-width:485px; border-radius:17px; padding:29px; max-height:95vh; overflow:auto; position:relative; box-shadow:0 35px 100px rgba(0,0,0,.3); text-align:left; }
+    .modal .eyebrow { justify-content:flex-start; }
+    .modal h2 { font-size:30px; margin:14px 30px 7px 0; }
+    .modal p { font-size:13px; color:var(--muted); }
+    .close { position:absolute; top:15px; right:15px; width:33px; height:33px; border:1px solid var(--line); background:#fff; border-radius:8px; font-size:21px; line-height:1; }
+    .form-grid { display:grid; gap:12px; margin-top:18px; }
+    .field label { display:block; font-size:12px; font-weight:800; color:#33495e; margin-bottom:6px; }
+    .field input, .field select { border:1px solid #d5e0ea; background:#fbfdff; border-radius:8px; padding:11px 12px; width:100%; font-size:13px; }
+    .form-note { font-size:11px; color:#718090; line-height:1.5; }
+    .sticky-mobile-cta { display:none; }
+
+    @media (max-width:980px) {
+      .mod-grid { grid-template-columns:repeat(2,1fr); }
+      .dark-showcase { grid-template-columns:1fr; }
+    }
+    @media (max-width:760px) {
+      html { scroll-padding-top:69px; }
+      .container { padding-inline:18px; }
+      .nav { min-height:67px; }
+      .logo-img { height:42px; }
+      .nav-menu { display:block; }
+      .nav-links { display:none; position:absolute; top:67px; left:0; right:0; background:#fff; box-shadow:0 15px 35px rgba(0,0,0,.1); padding:22px; flex-direction:column; align-items:flex-start; gap:16px; border-bottom:1px solid var(--line); }
+      .nav-links.open { display:flex; }
+      .nav .desktop-cta { display:none; }
+      .hero { padding:46px 0 48px; }
+      .section { padding:58px 0; }
+      .mock-tiles { grid-template-columns:repeat(2,1fr); }
+      .trust-grid { grid-template-columns:1fr; }
+      .trust-item { border-right:0; border-bottom:1px solid var(--line); justify-content:flex-start; }
+      .trust-item:last-child { border-bottom:0; }
+      .mod-grid, .tab-cols, .theme-grid { grid-template-columns:1fr; }
+      .tab-panel { padding:22px 18px; }
+      .sticky-mobile-cta { display:block; position:fixed; bottom:0; left:0; right:0; z-index:38; background:#fff; padding:10px 18px; box-shadow:0 -7px 22px rgba(22,53,84,.1); }
+      .sticky-mobile-cta .btn { display:flex; width:100%; min-height:44px; }
+      body { padding-bottom:63px; }
+    }
+    @media (max-width:460px) {
+      .mock-tiles { grid-template-columns:1fr; }
+      .hero-actions .btn { width:100%; }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1174987965229066');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1174987965229066&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="../" aria-label="A1TP home"><img class="logo-img" src="../assets/a1tp-logo.png" alt="A1TP — TallyPrime" /></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#modules">Modules</a>
+        <a href="#workflows">Deep Dive</a>
+        <a href="#dark-mode">Dark Mode Data</a>
+        <a href="#faq">FAQs</a>
+        <a href="../" class="module-switch">← Coffee Curing</a>
+      </nav>
+      <button class="btn btn-primary desktop-cta" data-demo>Book a School Demo <span class="arrow">↗</span></button>
+      <button class="nav-menu" id="navMenu" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="eyebrow" style="margin-bottom:20px">A1TP School Management Suite · Advanced Edition</div>
+        <h1>Complete School ERP. <em>All inside</em> TallyPrime.</h1>
+        <p class="lead">Run admissions, sibling-linked family billing, 1–4 term fee demands, head-wise receipts, 3-level uniforms & books inventory, 3-theme A4 marks cards, transport diesel mileage, and an isolated Dark-Mode extra company setup—directly inside TallyPrime.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-demo>Book a Free School Demo <span class="arrow">↗</span></button>
+          <a href="#modules" class="btn btn-outline">Explore All 12 Modules <span class="arrow">↓</span></a>
+        </div>
+        <div class="hero-proof">
+          <span>2-Menu Root Portal</span>
+          <span>F4 Sibling Consolidated Pending</span>
+          <span>21 Branded Print Reports</span>
+          <span>1-Click Setup & Security</span>
+        </div>
+
+        <div class="mock-wrap">
+          <div class="mock">
+            <div class="mock-top">
+              <strong>A1TP SCHOOL COMMAND CENTER · TALLYPRIME</strong>
+              <span>2-MENU ROOT PORTAL · HOTKEY READY</span>
+            </div>
+            <div class="mock-portal">
+              <div class="portal-pills">
+                <span class="portal-pill active">School Management</span>
+                <span class="portal-pill">1-Click → Gateway of Tally</span>
+              </div>
+              <span class="hotkey-hint">Native Ctrl+F Filter Across All Screens</span>
+            </div>
+            <div class="mock-tiles">
+              <div class="tile">
+                <small>Admissions & Family</small>
+                <strong>Student Master</strong>
+                <span>Sibling Auto-Fill, SATS & PEN, Instant Demand Prompt</span>
+              </div>
+              <div class="tile t-emerald">
+                <small>Fees & Receipts</small>
+                <strong>1–4 Term Demand & Express Collect</strong>
+                <span>Tuition, Bus, Food, Activity & F4 Family Dues</span>
+              </div>
+              <div class="tile t-gold">
+                <small>Inventory Tree</small>
+                <strong>Uniforms & Books</strong>
+                <span>Size-Wise, Grade-Wise & Subject-Wise 3-Level Stock</span>
+              </div>
+              <div class="tile t-burgundy">
+                <small>Academics & TC</small>
+                <strong>Exams & 3-Theme Marks Card</strong>
+                <span>Auto Grade/Distinction, Promotion Lock & TC Print</span>
+              </div>
+              <div class="tile t-purple">
+                <small>Fleet & Garage</small>
+                <strong>Transport & Diesel KM/L</strong>
+                <span>AM/PM Pickup-Drop Timings, Routes & Mileage</span>
+              </div>
+              <div class="tile t-dark">
+                <small>Extra Company Isolation</small>
+                <strong>Dark-Mode Data Setup</strong>
+                <span>F11 Toggle, 80+ Dark Screens, Print-Safe White Output</span>
+              </div>
+            </div>
+            <div class="mock-status-bar">
+              <span>Role-based receipt delete & back-date protection</span>
+              <b>7 Color-Coded ERP Vouchers · 1-Click Excel Exports</b>
+            </div>
+          </div>
+          <div class="mock-disclaimer">Concept illustration of A1TP School Command Center inside TallyPrime</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><div class="trust-icon">⚡</div><div><b>1-Click Setup & Root Portal</b><span>Auto-creates environment, ledgers, classes & vouchers</span></div></div>
+        <div class="trust-item"><div class="trust-icon">F4</div><div><b>Family / Sibling Pending View</b><span>Available inside all 4 Pending Fee Reports</span></div></div>
+        <div class="trust-item"><div class="trust-icon">🖨</div><div><b>21 Branded A4 Print Reports</b><span>Institution letterhead, clean margins & hidden shortcut bars</span></div></div>
+      </div>
+    </div>
+
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow">12 Complete Customizations</div>
+          <h2>Everything a modern school runs—inside TallyPrime.</h2>
+          <p class="lead">Built end-to-end for school offices, accountants, and principals with keyboard hotkeys, color-coded screens, and zero duplicate accounting.</p>
+        </div>
+
+        <div class="mod-grid">
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">01</span><h3>2-Menu Root Portal & Boxed Command Center</h3></div>
+            <p>Dedicated startup portal (School Management / Gateway of Tally) featuring a color-coded boxed dashboard, fast keyboard hotkeys, and a 1-click switch to standard Gateway of Tally.</p>
+            <div class="mod-tags"><span>Startup Portal</span><span>Keyboard Hotkeys</span><span>1-Click Switch</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">02</span><h3>Student & Family Master with Sibling Auto-Fill</h3></div>
+            <p>New Admission General Register (Phone Call / Personal Visit tracking with 1-click confirmation to Master Ledger), Sibling Auto-Fill & Family Linking, Historical Admission Dates, SATS & PEN numbers, duplicate prevention (Name + Father + Mobile), and an instant <strong>Generate Fee Demand Now? (Yes/No)</strong> prompt on save.</p>
+            <div class="mod-tags"><span>Sibling Auto-Fill</span><span>SATS & PEN</span><span>Duplicate Prevention</span><span>Current / TC / Cancelled</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">03</span><h3>Automated Term-Wise Fee Allocation (1–4 Terms)</h3></div>
+            <p>Configure per-student Annual School Fee & Term Split (1–4 Terms) with live Per-Term preview. Grade-wise Bulk & Single-Student Demand generation splits recurring fees (School, Bus & Food) across terms while keeping one-time fees (Activity/Sports & Admission) un-split.</p>
+            <div class="mod-tags"><span>1–4 Term Split</span><span>Bulk & Single Demand</span><span>Recurring vs 1-Time</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">04</span><h3>Express Fee Collection & Head-Wise Receipts</h3></div>
+            <p>Omnisearch by Student Name, Admission No, Family ID, Father Name or Mobile. Auto-fills breakup from demand including dedicated Food Fee, Tuition, Transport, Exam/Annual, Activity & Admission heads, Admin-Authorized Discounts, separate Cash & Bank/UPI/Cheque templates, and Parent + Office Copy printouts with SATS & PEN No.</p>
+            <div class="mod-tags"><span>Omnisearch</span><span>Dedicated Food Fee</span><span>Cash & Bank/UPI</span><span>Parent + Office Copy</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">05</span><h3>F4 Family / Sibling Consolidated Pending Report</h3></div>
+            <p>One-click <strong>F4: Family / Sibling</strong> consolidated pending fee view available inside all 4 Pending Fee Reports (Grade-Wise Pending, Defaulters Radar, Head-Wise Outstanding & Transport Outstanding)—grouping siblings by Family ID with total dues and Enter drill-down.</p>
+            <div class="mod-tags"><span>F4 Across 4 Reports</span><span>Family ID Grouping</span><span>Enter Drill-Down</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">06</span><h3>Uniforms & Books 3-Level Smart Inventory Tree</h3></div>
+            <p>6 Main Stock Groups with Size-Wise Uniforms & Shoes (Sizes 22–40, S–XL / Shoe Sizes 1–10), 3-Level Grade-Wise to Subject-Wise Textbooks (Class 1–12), and Notebooks, Bags & Tie/Belt. Includes recursive Enter drill-down, F7 Purchase, Alt+F7 Alteration, F5 Student Issue, F9 Grade Bulk Issue & F10 Register.</p>
+            <div class="mod-tags"><span>Size 22–40 / S–XL</span><span>Class 1–12 Books</span><span>F9 Bulk Issue</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">07</span><h3>Exams, 3-Theme A4 Marks Card & Promotion / TC</h3></div>
+            <p>Grade-Wise Exams Hub (F4 All Students, F5 Subject Master, F8 Load Default Subjects, F6 Marks Entry with auto Total, %, Grade A+ to F & <em>PASSED WITH DISTINCTION</em> for 75%+), 3-Theme A4 Marks Cards, Marks-Verified Promotion (F9/F10) with duplicate-promotion lock, and Transfer to Other School (Alt+F9) with F7 Print TC.</p>
+            <div class="mod-tags"><span>3 A4 Themes</span><span>75%+ Distinction</span><span>Promotion Lock</span><span>F7 Print TC</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">08</span><h3>Transport Fleet, AM/PM Timings & Diesel Mileage</h3></div>
+            <p>Route, Stop & Vehicle setup with Student Pickup & Drop Timings (AM/PM), Transport Outstanding report with Route & Mobile, Bus Maintenance & Diesel Expense Register with automatic KM Run & KM/L mileage calculation, plus Diesel Indent/Requisition tracking.</p>
+            <div class="mod-tags"><span>AM/PM Timings</span><span>Auto KM/L Mileage</span><span>Diesel Indent</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">09</span><h3>Universal Branded Print Letterhead (All 21 Reports)</h3></div>
+            <p>Professional institution letterhead banner, academic session & date header, clean A4 print margins, and automatic hiding of screen-only shortcut bars across every one of the 21 module report printouts.</p>
+            <div class="mod-tags"><span>21 Print Reports</span><span>Clean A4 Margins</span><span>Auto-Hide Shortcuts</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">10</span><h3>Executive Reports, Excel Exports & Ctrl+F</h3></div>
+            <p>Red / Amber / Green fee status coding, Grade-Wise Pending & Consolidated Summary (1-Click Excel Export), Parent Mobile Directory with 1-click update, F4 Exact Receipt Search, Current/Transferred/Cancelled reports, Year-Wise History, Housekeeping Staff Group, Principal Dashboard, Payment Reminders & native Ctrl+F filtering.</p>
+            <div class="mod-tags"><span>Red/Amber/Green</span><span>1-Click Excel</span><span>Principal Dashboard</span><span>Native Ctrl+F</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">11</span><h3>7 Distinct Color-Coded ERP Voucher UIs</h3></div>
+            <p>Each of the 7 module vouchers has its own signature Header Banner, Metadata Strip, Pastel Tinted Canvas & Status Footer so operators never confuse Fee Receipts, Demands, Uniform Bills, or Transport Expenses.</p>
+            <div class="mod-tags"><span>7 Signature Themes</span><span>Zero Entry Confusion</span></div>
+          </article>
+
+          <article class="mod-card">
+            <div class="mod-head"><span class="mod-num">12</span><h3>Role-Based Security Controls & 1-Click Setup</h3></div>
+            <p>Protect school accounts with role-based restrictions against unauthorized receipt deletion or back-dating, paired with 1-Click Environment, Ledger, Class & Voucher Type setup for rapid deployment.</p>
+            <div class="mod-tags"><span>No Unauthorized Delete</span><span>Back-Date Lock</span><span>1-Click Setup</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workflows">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow">Operational Deep Dive</div>
+          <h2>Designed for speed at the school counter.</h2>
+          <p class="lead">Switch between the core school workflows below to see how A1TP eliminates repetitive typing and manual reconciliation.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="School module workflows">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="fees">Fees & Sibling Billing</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="exams">Exams, Marks Cards & TC</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="inventory">Uniforms & Books Tree</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="transport">Transport & Reports</button>
+        </div>
+
+        <div class="tab-panel" id="tabPanel" role="tabpanel" aria-live="polite">
+          <span class="tab-kicker" id="tabKicker">FEES, DEMANDS & FAMILY BILLING</span>
+          <h3 id="tabTitle">From admission to receipt in seconds.</h3>
+          <p id="tabDesc">Link siblings automatically, split recurring fees across 1–4 terms, and check total family dues from any pending report with F4.</p>
+          <div class="tab-cols" id="tabCols">
+            <div class="tab-item"><b>Sibling Auto-Fill & Family Linking</b><span>Auto-fills Parents, Phone, Address, Bus Route/Stop/Vehicle & Pickup/Drop Timings from an existing sibling, with duplicate prevention on Student Name + Father Name + Mobile.</span></div>
+            <div class="tab-item"><b>Smart 1–4 Term Demand Engine</b><span>Splits recurring School, Bus & Food fees across 1–4 terms with live per-term preview while keeping Activity/Sports & Admission fees un-split.</span></div>
+            <div class="tab-item"><b>Express Omnisearch Fee Collection</b><span>Search by Name, Admission No, Family ID, Father Name or Mobile. Separate Cash & Bank/UPI/Cheque receipts with Parent Copy + Office Copy showing SATS & PEN No.</span></div>
+            <div class="tab-item"><b>F4 Consolidated Sibling Pending View</b><span>Press F4 inside Grade-Wise Pending, Defaulters Radar, Head-Wise Outstanding, or Transport Outstanding to group family dues and press Enter to drill down.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="marks-vouchers">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow">Print & Visual Excellence</div>
+          <h2>3 A4 Marks Card Themes & 7 Color-Coded Vouchers.</h2>
+          <p class="lead">Print board-ready A4 Marks Cards with 2-row grading scales and signatures, and give counter staff unmistakable visual cues on every voucher.</p>
+        </div>
+
+        <div class="theme-grid">
+          <div class="theme-card">
+            <div class="theme-swatch sw-navy"></div>
+            <span class="theme-key">Hotkey: F5</span>
+            <h3>Royal Navy & Gold</h3>
+            <p>Classic formal A4 marks card layout with 2-row grading scale, percentage, auto Distinction (75%+), and signature blocks.</p>
+          </div>
+          <div class="theme-card">
+            <div class="theme-swatch sw-emerald"></div>
+            <span class="theme-key">Hotkey: F6</span>
+            <h3>Emerald CBSE</h3>
+            <p>Clean CBSE-inspired emerald A4 template with subject-wise marks breakdown, automatic Grade A+ to F, and school letterhead.</p>
+          </div>
+          <div class="theme-card">
+            <div class="theme-swatch sw-burgundy"></div>
+            <span class="theme-key">Hotkey: F7</span>
+            <h3>Burgundy Honors</h3>
+            <p>Distinguished burgundy A4 honor-roll styling ready for immediate printing right after F6 Marks Entry.</p>
+          </div>
+        </div>
+
+        <div class="voucher-strip" aria-label="7 color-coded ERP vouchers">
+          <span class="v-pill"><span class="v-dot" style="background:#0f7fd4"></span>Fee Receipt</span>
+          <span class="v-pill"><span class="v-dot" style="background:#1f7a53"></span>Cash Receipt</span>
+          <span class="v-pill"><span class="v-dot" style="background:#b8862b"></span>Fee Demand</span>
+          <span class="v-pill"><span class="v-dot" style="background:#6946b8"></span>Uniform Issue Bill</span>
+          <span class="v-pill"><span class="v-dot" style="background:#0e7490"></span>Uniform Stock Purchase</span>
+          <span class="v-pill"><span class="v-dot" style="background:#c2410c"></span>Transport Expense</span>
+          <span class="v-pill"><span class="v-dot" style="background:#7d263d"></span>Concession Voucher</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dark-mode">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow">Separate Extra Tally Data Setup</div>
+          <h2>Isolated Company Data with Distinct Dark-Mode UI.</h2>
+          <p class="lead">Run an extra or separate Tally company dataset with zero cross-company mix-up—staff immediately know which dataset is active.</p>
+        </div>
+
+        <div class="dark-showcase">
+          <div class="dark-preview" aria-label="Illustrative Dark Mode Tally screen">
+            <div class="dark-banner">[ DARK MODE ACTIVE | COMPANY | SEPARATE TALLY DATA ]</div>
+            <div class="dark-body">
+              <div class="dark-row"><span>Company Toggle</span><b>F11 / Company Alteration</b></div>
+              <div class="dark-row"><span>Visual Coverage</span><b>80+ Module Screens & Tally Vouchers</b></div>
+              <div class="dark-row"><span>Data Isolation</span><b>Zero Cross-Company Mix-Up</b></div>
+              <div class="dark-print-badge">
+                <span>All 21 Reports & Receipts</span>
+                <span>100% Print-Safe White Background ✓</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3>Instant visual clarity for multi-company teams.</h3>
+            <p style="color:var(--muted);font-size:14px;">Enable the independent company-level toggle whenever you need a separate Tally dataset—your entire interface switches to high-contrast Dark Mode while keeping every printout crisp and ink-friendly.</p>
+            <ul class="check-list">
+              <li><strong>Company-Level Module Toggle:</strong> Independent F11 / Company Alteration switch for separate data isolation with zero cross-company mix-up.</li>
+              <li><strong>Full Dark-Mode Theme Across 80+ Screens:</strong> Crisp white labels and headings on a dark canvas across all module screens and standard Tally vouchers.</li>
+              <li><strong>Persistent Top Indicator Banner:</strong> Always displays <code>[ DARK MODE ACTIVE | COMPANY | SEPARATE TALLY DATA ]</code> so staff never post into the wrong company.</li>
+              <li><strong>100% Print-Safe Output:</strong> Every receipt, marks card, TC, and report automatically prints on a clean white background.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow">FAQs</div>
+          <h2>Common questions about A1TP School Suite.</h2>
+          <p class="lead">Quick answers before you see the live TallyPrime walkthrough.</p>
+        </div>
+
+        <div class="faq-wrap">
+          <div class="faq-item open">
+            <button class="faq-q" aria-expanded="true">Does this run completely inside TallyPrime?<span>−</span></button>
+            <div class="faq-a">Yes. It launches with a dedicated 2-Menu Root Portal (School Management / Gateway of Tally) with a 1-click switch to standard Gateway of Tally, and includes 1-Click Environment, Ledger, Class & Voucher Type setup.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">How does Sibling Auto-Fill and Family Pending Fee tracking work?<span>+</span></button>
+            <div class="faq-a">When adding a sibling, A1TP links them by Family ID and auto-fills Parents, Phone, Address, Bus Route/Stop/Vehicle, and Pickup/Drop Timings. Inside all 4 Pending Fee Reports, pressing F4 shows consolidated Family / Sibling dues with Enter drill-down to each child.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">How are recurring vs one-time fees split across terms?<span>+</span></button>
+            <div class="faq-a">Each student can be set to 1–4 Terms with a live Per-Term preview. Bulk or single demand generation automatically splits recurring fees (School, Bus & Food Fee) across terms while keeping one-time fees (Activity/Sports & Admission Fee) un-split.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Can we prevent staff from deleting or back-dating fee receipts?<span>+</span></button>
+            <div class="faq-a">Yes. Role-based security controls block unauthorized receipt deletion and back-dating, and Admin-Authorized Discount workflows keep concessions accountable.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">Does the Separate Data Dark Mode affect printed receipts or marks cards?<span>+</span></button>
+            <div class="faq-a">No. Dark Mode applies to the 80+ on-screen views along with the persistent top indicator banner so staff recognize the active company, while all printouts remain 100% print-safe on a clean white background.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="contact">
+      <div class="container">
+        <div class="eyebrow">See It Live in TallyPrime</div>
+        <h2>Ready to streamline your school office?</h2>
+        <p>Book a free walkthrough of the A1TP School Management Suite (Advanced Edition)—from admissions and sibling billing to marks cards, transport mileage, and Dark-Mode separate data.</p>
+        <button class="btn btn-primary" data-demo>Book a Free School Demo <span class="arrow">↗</span></button>
+        <a class="btn btn-outline" href="https://wa.me/918277532188?text=Hello%20A1TP%2C%20I%20would%20like%20to%20see%20a%20demo%20of%20A1TP%20School%20Management%20Suite%20for%20TallyPrime." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span class="arrow">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <img class="footer-logo-img" src="../assets/a1tp-logo.png" alt="A1TP — TallyPrime" />
+      <p class="footer-copy">Business Accounting Software Solutions for TallyPrime<br>School Management Suite · Coffee Curing Solution</p>
+      <div class="footer-links">
+        <a href="../">Coffee Curing Module</a>
+        <a href="#modules">School Modules</a>
+        <a href="#dark-mode">Dark-Mode Data</a>
+        <a href="#faq">FAQs</a>
+        <a href="https://wa.me/918277532188" target="_blank" rel="noopener noreferrer">WhatsApp: +91 82775 32188</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> A1TP. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-mobile-cta"><button class="btn btn-primary" data-demo>Book a Free School Demo <span class="arrow">↗</span></button></div>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+      <button class="close" id="closeModal" aria-label="Close dialog">×</button>
+      <div class="eyebrow">Talk to A1TP</div>
+      <h2 id="demoTitle">Book a School Demo.</h2>
+      <p>Share a few details. The button will open WhatsApp with your School Suite enquiry ready to send.</p>
+      <form id="demoForm" class="form-grid">
+        <div class="field"><label for="name">Your name *</label><input id="name" name="name" placeholder="Your name" required maxlength="100"></div>
+        <div class="field"><label for="school">School / Institution name</label><input id="school" name="school" placeholder="School name (optional)" maxlength="120"></div>
+        <div class="field"><label for="location">City / Location</label><input id="location" name="location" placeholder="e.g. Bengaluru, Karnataka" maxlength="100"></div>
+        <div class="field">
+          <label for="need">What would you like to see?</label>
+          <select id="need" name="need">
+            <option>Full A1TP School Management Suite</option>
+            <option>Fee Allocation (1–4 Terms), Receipts & F4 Sibling Dues</option>
+            <option>Exams, 3-Theme A4 Marks Card, Promotion & TC</option>
+            <option>Uniforms & Books 3-Level Smart Inventory</option>
+            <option>Transport AM/PM Timings & Diesel Mileage</option>
+            <option>Separate Extra Tally Data & Dark-Mode UI</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Continue on WhatsApp ↗</button>
+        <div class="form-note">No details are stored on this page. Your WhatsApp app opens so you can review and send the message.</div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = document.getElementById('navLinks');
+    navMenu.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navMenu.setAttribute('aria-expanded', String(open));
+      navMenu.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navMenu.setAttribute('aria-expanded', 'false');
+      navMenu.textContent = '☰';
+    }));
+
+    const tabData = {
+      fees: {
+        kicker: 'FEES, DEMANDS & FAMILY BILLING',
+        title: 'From admission to receipt in seconds.',
+        desc: 'Link siblings automatically, split recurring fees across 1–4 terms, and check total family dues from any pending report with F4.',
+        items: [
+          ['Sibling Auto-Fill & Family Linking', 'Auto-fills Parents, Phone, Address, Bus Route/Stop/Vehicle & Pickup/Drop Timings from an existing sibling, with duplicate prevention on Student Name + Father Name + Mobile.'],
+          ['Smart 1–4 Term Demand Engine', 'Splits recurring School, Bus & Food fees across 1–4 terms with live per-term preview while keeping Activity/Sports & Admission fees un-split.'],
+          ['Express Omnisearch Fee Collection', 'Search by Name, Admission No, Family ID, Father Name or Mobile. Separate Cash & Bank/UPI/Cheque receipts with Parent Copy + Office Copy showing SATS & PEN No.'],
+          ['F4 Consolidated Sibling Pending View', 'Press F4 inside Grade-Wise Pending, Defaulters Radar, Head-Wise Outstanding, or Transport Outstanding to group family dues and press Enter to drill down.']
+        ]
+      },
+      exams: {
+        kicker: 'EXAMS, MARKS CARDS & PROMOTION / TC',
+        title: 'Marks entry to A4 Marks Card & TC.',
+        desc: 'Manage subjects, enter marks with automatic calculations, print 3-theme A4 marks cards, and promote or transfer students safely.',
+        items: [
+          ['Grade-Wise Exams Hub', 'F4: All Students, F5: Subject Master, F8: Load Default Subjects, and F6: Marks Entry with automatic Total, Percentage %, Grade A+ to F & PASSED WITH DISTINCTION for 75%+.'],
+          ['3-Theme Full A4 Marks Card Printout', 'Switch instantly between F5: Royal Navy & Gold, F6: Emerald CBSE, and F7: Burgundy Honors—complete with 2-row Grading Scale and signatures.'],
+          ['Marks-Verified Controlled Promotion', 'Promote single students (F9) or entire grades (F10) with marks verification and a same-year duplicate-promotion lock.'],
+          ['Transfer to Other School & TC Print', 'Alt+F9 captures Destination School, TC No, and Transfer Date, with F7: Print TC ready immediately.']
+        ]
+      },
+      inventory: {
+        kicker: 'UNIFORMS & BOOKS 3-LEVEL SMART INVENTORY',
+        title: 'Size-wise, grade-wise & subject-wise stock.',
+        desc: '6 Main Stock Groups under School Uniforms & Books with recursive Enter drill-down and bulk issue tools.',
+        items: [
+          ['Size-Wise Uniforms & Shoes', 'Track Uniform sizes 22–40 and S–XL plus Shoe Sizes 1–10 accurately down to every item.'],
+          ['3-Level Grade → Subject Textbooks', 'Organize Class 1–12 textbooks by Grade and Subject alongside Grade-Wise Notebooks, Bags & Tie/Belt.'],
+          ['Fast Purchase, Alteration & Issue Hotkeys', 'Use F7 Stock Purchase, Alt+F7 Alteration, F5 Student Issue/Billing, F9 Grade-Wise Bulk Issue & F10 Issue Register.'],
+          ['Connected Accounting & Stock', 'Every issue bill and purchase voucher uses its own signature color-coded ERP theme inside TallyPrime.']
+        ]
+      },
+      transport: {
+        kicker: 'TRANSPORT FLEET, MILEAGE & EXECUTIVE REPORTS',
+        title: 'Fleet control and principal-ready reports.',
+        desc: 'Track student timings, bus diesel mileage, and 21 branded A4 reports with 1-click Excel exports and native Ctrl+F filtering.',
+        items: [
+          ['AM/PM Pickup & Drop Timings', 'Configure Route, Stop & Vehicle with Student Pickup & Drop Timings (AM/PM) and track Transport Outstanding with Route & Mobile.'],
+          ['Bus Garage & Diesel KM/L Mileage', 'Maintain Bus Maintenance & Diesel Expense Register with automatic KM Run & KM/L calculation plus Diesel Indent/Requisition tracking.'],
+          ['Red / Amber / Green Executive Reports', 'Grade-Wise Pending & Consolidated Summary (Excel Export), Parent Mobile Directory with 1-click update, F4 Exact Receipt Search, Principal Dashboard & Automated Reminders.'],
+          ['Universal Branded Print Letterhead', 'All 21 module reports print with institution letterhead, academic session header, clean A4 margins, and hidden screen-only shortcut bars.']
+        ]
+      }
+    };
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.tab;
+        const d = tabData[key];
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        document.getElementById('tabKicker').textContent = d.kicker;
+        document.getElementById('tabTitle').textContent = d.title;
+        document.getElementById('tabDesc').textContent = d.desc;
+        document.getElementById('tabCols').replaceChildren(...d.items.map(([heading, body]) => {
+          const card = document.createElement('div');
+          card.className = 'tab-item';
+          const b = document.createElement('b');
+          b.textContent = heading;
+          const s = document.createElement('span');
+          s.textContent = body;
+          card.append(b, s);
+          return card;
+        }));
+      });
+    });
+
+    document.querySelectorAll('.faq-q').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(row => {
+          row.classList.remove('open');
+          row.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+          row.querySelector('.faq-q span:last-child').textContent = '+';
+        });
+        if (!wasOpen) {
+          item.classList.add('open');
+          button.setAttribute('aria-expanded', 'true');
+          button.querySelector('span:last-child').textContent = '−';
+        }
+      });
+    });
+
+    const modal = document.getElementById('modalBackdrop');
+    const closeModal = document.getElementById('closeModal');
+    let priorFocus;
+    function openDemo() {
+      priorFocus = document.activeElement;
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('name').focus();
+    }
+    function hideDemo() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+      if (priorFocus) priorFocus.focus();
+    }
+    document.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', openDemo));
+    closeModal.addEventListener('click', hideDemo);
+    modal.addEventListener('click', e => { if (e.target === modal) hideDemo(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) hideDemo(); });
+
+    document.getElementById('demoForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      if (!name) return;
+      const school = document.getElementById('school').value.trim() || 'Not provided';
+      const loc = document.getElementById('location').value.trim() || 'Not provided';
+      const need = document.getElementById('need').value;
+      const msg = `Hello A1TP, I would like to book a free demo of the A1TP School Management Suite for TallyPrime (Advanced Edition).\n\nName: ${name}\nSchool / Institution: ${school}\nLocation: ${loc}\nInterested in: ${need}`;
+      window.open(`https://wa.me/918277532188?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      hideDemo();
+    });
+  </script>
+</body>
+</html>
