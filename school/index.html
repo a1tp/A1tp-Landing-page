@@ -69,30 +69,65 @@
     .hero-proof { display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin-top:24px; color:#4c6073; font-size:12px; font-weight:650; }
     .hero-proof span::before { content:'✓'; color:var(--emerald); margin-right:7px; font-weight:900; }
 
-    /* Command Center Mockup */
-    .mock-wrap { max-width:740px; width:100%; margin:38px auto 0; }
-    .mock { background:#fff; border:1px solid #dce6ef; border-radius:16px; overflow:hidden; box-shadow:0 28px 65px rgba(22,53,84,.14); text-align:left; }
-    .mock-top { background:var(--dark); color:#fff; display:flex; align-items:center; justify-content:space-between; padding:13px 18px; gap:10px; flex-wrap:wrap; }
-    .mock-top strong { font-size:12px; letter-spacing:.04em; }
-    .mock-top span { font-size:10px; color:#b8d3eb; font-weight:700; }
-    .mock-portal { display:flex; gap:8px; padding:12px 18px; background:#f4f8fc; border-bottom:1px solid var(--line); flex-wrap:wrap; align-items:center; justify-content:space-between; }
-    .portal-pills { display:flex; gap:7px; flex-wrap:wrap; }
-    .portal-pill { font-size:11px; font-weight:750; padding:6px 11px; border-radius:6px; border:1px solid #d3e1ee; background:#fff; color:var(--dark); }
-    .portal-pill.active { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .hotkey-hint { font-size:10px; color:#64788c; font-weight:700; }
-    .mock-tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:16px 18px; }
-    .tile { border:1px solid #e3ebf2; border-radius:10px; padding:13px; background:#fff; border-top:3px solid var(--accent); }
-    .tile.t-emerald { border-top-color:var(--emerald); }
-    .tile.t-gold { border-top-color:var(--gold); }
-    .tile.t-burgundy { border-top-color:var(--burgundy); }
-    .tile.t-purple { border-top-color:#6946b8; }
-    .tile.t-dark { border-top-color:#263238; }
-    .tile small { display:block; font-size:10px; font-weight:800; color:#6e8091; text-transform:uppercase; letter-spacing:.08em; }
-    .tile strong { display:block; font-size:13px; color:var(--dark); margin-top:4px; }
-    .tile span { display:block; font-size:11px; color:var(--muted); margin-top:4px; line-height:1.45; }
-    .mock-status-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:11px 18px; border-top:1px solid var(--line); background:#fafcfe; font-size:11px; color:#5b6f82; }
-    .mock-status-bar b { color:var(--emerald); }
-    .mock-disclaimer { text-align:center; font-size:11px; color:#7c8c9c; margin-top:10px; }
+    /* Hero Screenshot Showcase */
+    .hero-shot-wrap { max-width:920px; width:100%; margin:36px auto 0; }
+    .shot-frame { background:#fff; border:1px solid #d4e0ec; border-radius:16px; overflow:hidden; box-shadow:0 28px 65px rgba(22,53,84,.15); cursor:zoom-in; transition:transform .2s, box-shadow .2s; text-align:left; }
+    .shot-frame:hover { transform:translateY(-2px); box-shadow:0 32px 72px rgba(22,53,84,.20); }
+    .shot-bar { background:var(--dark); color:#fff; display:flex; align-items:center; justify-content:space-between; padding:11px 16px; gap:10px; flex-wrap:wrap; font-size:11px; }
+    .shot-bar strong { letter-spacing:.04em; font-weight:800; }
+    .shot-bar span { color:#b8d3eb; font-weight:700; }
+    .shot-frame img { display:block; width:100%; height:auto; background:#f8fafc; }
+    .shot-caption-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:11px 16px; border-top:1px solid var(--line); background:#fafcfe; font-size:12px; color:#52667a; }
+    .shot-caption-bar b { color:var(--accent); font-size:11px; }
+
+    /* Tab Inline Screenshots */
+    .tab-screens { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-top:20px; padding-top:20px; border-top:1px solid var(--line); }
+    .tab-shot { border:1px solid #dde6ef; border-radius:12px; overflow:hidden; background:#fff; cursor:zoom-in; transition:transform .2s, box-shadow .2s, border-color .2s; text-align:left; }
+    .tab-shot:hover { transform:translateY(-2px); border-color:var(--accent); box-shadow:0 12px 26px rgba(22,53,84,.10); }
+    .tab-shot img { display:block; width:100%; aspect-ratio:16/8.2; object-fit:cover; object-position:top center; background:#f5f8fb; }
+    .tab-shot.portrait img { aspect-ratio:16/10; object-fit:contain; background:#f8fafc; padding:6px; }
+    .tab-shot-meta { padding:11px 13px; border-top:1px solid #eef3f7; }
+    .tab-shot-meta b { display:block; font-size:12.5px; color:var(--dark); }
+    .tab-shot-meta span { display:block; font-size:11px; color:var(--muted); margin-top:3px; line-height:1.45; }
+
+    /* Featured Marks Card Printout */
+    .marks-preview-wrap { max-width:960px; margin:28px auto 0; display:grid; grid-template-columns:1.05fr .95fr; gap:24px; align-items:center; border:1px solid var(--line); border-radius:16px; padding:24px; background:#fbfdff; text-align:left; }
+    .marks-preview-img { border:1px solid #d7e2ec; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 14px 34px rgba(22,53,84,.10); cursor:zoom-in; }
+    .marks-preview-img img { display:block; width:100%; height:auto; }
+    .marks-preview-info h3 { font-family:Georgia,serif; font-weight:500; font-size:24px; margin:10px 0 10px; }
+    .marks-preview-info p { font-size:13.5px; color:var(--muted); margin-bottom:14px; }
+
+    /* Filterable Full Screen Gallery */
+    .gallery-filters { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:26px; }
+    .filter-btn { padding:9px 15px; border-radius:99px; border:1px solid #cddae6; background:#fff; color:var(--dark); font-size:12.5px; font-weight:750; transition:all .2s; }
+    .filter-btn.active { background:var(--dark); color:#fff; border-color:var(--dark); }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; text-align:left; }
+    .g-card { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; cursor:zoom-in; transition:transform .2s, box-shadow .2s, border-color .2s; display:flex; flex-direction:column; }
+    .g-card:hover { transform:translateY(-3px); border-color:#b8d4ec; box-shadow:0 16px 34px rgba(22,53,84,.10); }
+    .g-card.hidden { display:none; }
+    .g-thumb { position:relative; background:#f5f8fb; overflow:hidden; border-bottom:1px solid #edf2f6; }
+    .g-thumb img { display:block; width:100%; aspect-ratio:16/8.6; object-fit:cover; object-position:top center; }
+    .g-card.portrait .g-thumb img { object-fit:contain; background:#f8fafc; padding:8px; }
+    .g-zoom { position:absolute; right:10px; bottom:10px; background:rgba(22,53,84,.86); color:#fff; font-size:10.5px; font-weight:750; padding:4px 9px; border-radius:99px; }
+    .g-body { padding:14px 16px 16px; flex:1; }
+    .g-cat { display:inline-block; font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:5px; }
+    .g-body h3 { font-size:14.5px; margin:0 0 5px; line-height:1.35; }
+    .g-body p { font-size:12px; color:var(--muted); margin:0; line-height:1.55; }
+
+    /* Lightbox */
+    .lightbox { display:none; position:fixed; inset:0; z-index:120; background:rgba(10,22,36,.92); padding:20px; align-items:center; justify-content:center; }
+    .lightbox.show { display:flex; }
+    .lb-inner { position:relative; max-width:1120px; width:100%; max-height:94vh; display:flex; flex-direction:column; align-items:center; }
+    .lb-img-wrap { max-height:76vh; width:100%; display:flex; align-items:center; justify-content:center; }
+    .lb-img-wrap img { max-width:100%; max-height:76vh; border-radius:10px; box-shadow:0 24px 60px rgba(0,0,0,.45); background:#fff; }
+    .lb-meta { color:#e2ecf5; text-align:center; margin-top:14px; max-width:760px; }
+    .lb-meta strong { display:block; font-size:15px; color:#fff; }
+    .lb-meta span { display:block; font-size:12.5px; color:#a9bfd4; margin-top:4px; }
+    .lb-controls { display:flex; align-items:center; gap:10px; margin-top:12px; }
+    .lb-btn { border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.1); color:#fff; border-radius:8px; padding:8px 14px; font-size:12.5px; font-weight:750; }
+    .lb-btn:hover { background:rgba(255,255,255,.2); }
+    .lb-count { color:#9fb6cc; font-size:12px; font-weight:700; min-width:54px; text-align:center; }
+    .lb-close { position:fixed; top:16px; right:18px; width:40px; height:40px; border-radius:10px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.12); color:#fff; font-size:24px; line-height:1; }
 
     /* Trust Strip */
     .trust-strip { border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
@@ -198,8 +233,8 @@
     .sticky-mobile-cta { display:none; }
 
     @media (max-width:980px) {
-      .mod-grid { grid-template-columns:repeat(2,1fr); }
-      .dark-showcase { grid-template-columns:1fr; }
+      .mod-grid, .gallery-grid { grid-template-columns:repeat(2,1fr); }
+      .dark-showcase, .marks-preview-wrap { grid-template-columns:1fr; }
     }
     @media (max-width:760px) {
       html { scroll-padding-top:69px; }
@@ -212,18 +247,16 @@
       .nav .desktop-cta { display:none; }
       .hero { padding:46px 0 48px; }
       .section { padding:58px 0; }
-      .mock-tiles { grid-template-columns:repeat(2,1fr); }
       .trust-grid { grid-template-columns:1fr; }
       .trust-item { border-right:0; border-bottom:1px solid var(--line); justify-content:flex-start; }
       .trust-item:last-child { border-bottom:0; }
-      .mod-grid, .tab-cols, .theme-grid { grid-template-columns:1fr; }
+      .mod-grid, .tab-cols, .theme-grid, .gallery-grid { grid-template-columns:1fr; }
       .tab-panel { padding:22px 18px; }
       .sticky-mobile-cta { display:block; position:fixed; bottom:0; left:0; right:0; z-index:38; background:#fff; padding:10px 18px; box-shadow:0 -7px 22px rgba(22,53,84,.1); }
       .sticky-mobile-cta .btn { display:flex; width:100%; min-height:44px; }
       body { padding-bottom:63px; }
     }
     @media (max-width:460px) {
-      .mock-tiles { grid-template-columns:1fr; }
       .hero-actions .btn { width:100%; }
     }
   </style>
@@ -252,6 +285,7 @@
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="#modules">Modules</a>
         <a href="#workflows">Deep Dive</a>
+        <a href="#screens">Screenshots</a>
         <a href="#dark-mode">Dark Mode Data</a>
         <a href="#faq">FAQs</a>
         <a href="../" class="module-switch">← Coffee Curing</a>
@@ -278,57 +312,18 @@
           <span>1-Click Setup & Security</span>
         </div>
 
-        <div class="mock-wrap">
-          <div class="mock">
-            <div class="mock-top">
-              <strong>A1TP SCHOOL COMMAND CENTER · TALLYPRIME</strong>
-              <span>2-MENU ROOT PORTAL · HOTKEY READY</span>
+        <div class="hero-shot-wrap">
+          <div class="shot-frame" data-lightbox-idx="0" role="button" tabindex="0" aria-label="Zoom A1TP School Command Center screenshot">
+            <div class="shot-bar">
+              <strong>ACTUAL TALLYPRIME SCREEN · A1TP SCHOOL COMMAND CENTER</strong>
+              <span>CLICK TO ZOOM ↗</span>
             </div>
-            <div class="mock-portal">
-              <div class="portal-pills">
-                <span class="portal-pill active">School Management</span>
-                <span class="portal-pill">1-Click → Gateway of Tally</span>
-              </div>
-              <span class="hotkey-hint">Native Ctrl+F Filter Across All Screens</span>
-            </div>
-            <div class="mock-tiles">
-              <div class="tile">
-                <small>Admissions & Family</small>
-                <strong>Student Master</strong>
-                <span>Sibling Auto-Fill, SATS & PEN, Instant Demand Prompt</span>
-              </div>
-              <div class="tile t-emerald">
-                <small>Fees & Receipts</small>
-                <strong>1–4 Term Demand & Express Collect</strong>
-                <span>Tuition, Bus, Food, Activity & F4 Family Dues</span>
-              </div>
-              <div class="tile t-gold">
-                <small>Inventory Tree</small>
-                <strong>Uniforms & Books</strong>
-                <span>Size-Wise, Grade-Wise & Subject-Wise 3-Level Stock</span>
-              </div>
-              <div class="tile t-burgundy">
-                <small>Academics & TC</small>
-                <strong>Exams & 3-Theme Marks Card</strong>
-                <span>Auto Grade/Distinction, Promotion Lock & TC Print</span>
-              </div>
-              <div class="tile t-purple">
-                <small>Fleet & Garage</small>
-                <strong>Transport & Diesel KM/L</strong>
-                <span>AM/PM Pickup-Drop Timings, Routes & Mileage</span>
-              </div>
-              <div class="tile t-dark">
-                <small>Extra Company Isolation</small>
-                <strong>Dark-Mode Data Setup</strong>
-                <span>F11 Toggle, 80+ Dark Screens, Print-Safe White Output</span>
-              </div>
-            </div>
-            <div class="mock-status-bar">
-              <span>Role-based receipt delete & back-date protection</span>
-              <b>7 Color-Coded ERP Vouchers · 1-Click Excel Exports</b>
+            <img src="../assets/school/command-center.jpg" alt="A1TP School Management Suite Advanced Edition Command Center inside TallyPrime" />
+            <div class="shot-caption-bar">
+              <span>2-Menu Root Portal & Boxed Command Center with keyboard hotkeys (1–9, B, C, D, H, I)</span>
+              <b>13 Live Screenshots Below ↓</b>
             </div>
           </div>
-          <div class="mock-disclaimer">Concept illustration of A1TP School Command Center inside TallyPrime</div>
         </div>
       </div>
     </section>
@@ -450,6 +445,7 @@
             <div class="tab-item"><b>Express Omnisearch Fee Collection</b><span>Search by Name, Admission No, Family ID, Father Name or Mobile. Separate Cash & Bank/UPI/Cheque receipts with Parent Copy + Office Copy showing SATS & PEN No.</span></div>
             <div class="tab-item"><b>F4 Consolidated Sibling Pending View</b><span>Press F4 inside Grade-Wise Pending, Defaulters Radar, Head-Wise Outstanding, or Transport Outstanding to group family dues and press Enter to drill down.</span></div>
           </div>
+          <div class="tab-screens" id="tabScreens"></div>
         </div>
       </div>
     </section>
@@ -483,6 +479,18 @@
           </div>
         </div>
 
+        <div class="marks-preview-wrap">
+          <div class="marks-preview-img" data-lightbox-idx="8" role="button" tabindex="0" aria-label="Zoom Official A4 Progress Report printout">
+            <img src="../assets/school/marks-card-printout.png" alt="Official A4 Progress Report and Statement of Marks printed from TallyPrime" loading="lazy" />
+          </div>
+          <div class="marks-preview-info">
+            <div class="eyebrow" style="justify-content:flex-start">Actual A4 Print Output</div>
+            <h3>Official Progress Report & Statement of Marks.</h3>
+            <p>Generated directly from TallyPrime after F6 Marks Entry—complete with Student Profile, SATS & PEN numbers, subject-wise marks, automatic Percentage, Grade A+, <strong>PASSED WITH DISTINCTION</strong> for 75%+, Promotion Status, and 2-row Scholastic Grading Scale.</p>
+            <button type="button" class="btn btn-outline" data-lightbox-idx="8">Inspect Full A4 Printout ↗</button>
+          </div>
+        </div>
+
         <div class="voucher-strip" aria-label="7 color-coded ERP vouchers">
           <span class="v-pill"><span class="v-dot" style="background:#0f7fd4"></span>Fee Receipt</span>
           <span class="v-pill"><span class="v-dot" style="background:#1f7a53"></span>Cash Receipt</span>
@@ -492,6 +500,27 @@
           <span class="v-pill"><span class="v-dot" style="background:#c2410c"></span>Transport Expense</span>
           <span class="v-pill"><span class="v-dot" style="background:#7d263d"></span>Concession Voucher</span>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="screens">
+      <div class="container">
+        <div class="section-intro">
+          <div class="eyebrow">Live Inside TallyPrime</div>
+          <h2>Explore all 13 actual screens.</h2>
+          <p class="lead">Filter by department and click any screen to inspect it full-size with keyboard navigation.</p>
+        </div>
+
+        <div class="gallery-filters" role="tablist" aria-label="Filter screenshots by module">
+          <button type="button" class="filter-btn active" data-filter="all">All Screens (13)</button>
+          <button type="button" class="filter-btn" data-filter="command">Command & Menus (3)</button>
+          <button type="button" class="filter-btn" data-filter="admissions">Admissions & Dashboard (2)</button>
+          <button type="button" class="filter-btn" data-filter="inventory">Uniforms & Books (3)</button>
+          <button type="button" class="filter-btn" data-filter="exams">Exams & Marks Card (3)</button>
+          <button type="button" class="filter-btn" data-filter="transport">Transport & Mileage (2)</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
       </div>
     </section>
 
@@ -621,6 +650,19 @@
     </div>
   </div>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close preview">×</button>
+    <div class="lb-inner">
+      <div class="lb-img-wrap"><img id="lbImg" src="" alt="" /></div>
+      <div class="lb-meta"><strong id="lbTitle"></strong><span id="lbCaption"></span></div>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lbPrev">← Previous</button>
+        <span class="lb-count" id="lbCount">1 / 13</span>
+        <button type="button" class="lb-btn" id="lbNext">Next →</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -637,11 +679,28 @@
       navMenu.textContent = '☰';
     }));
 
+    const screens = [
+      { src:'../assets/school/command-center.jpg', cat:'command', catLabel:'Command Center', title:'A1TP School Command Center', caption:'Color-coded boxed portal for Front-Desk, Fee Billing & Demand Engine, Executive Dashboard & Fee Reports, and Transport Fleet.' },
+      { src:'../assets/school/advanced-modules-1.jpg', cat:'command', catLabel:'Advanced Suite', title:'Advanced Suite Modules (1–8 & M)', caption:'General Admission Register, Student Status, Parent Mobile Directory, Grade-Wise Pending, Receipt Search, Transport & Fleet Expense.' },
+      { src:'../assets/school/advanced-modules-2.jpg', cat:'command', catLabel:'Advanced Suite', title:'Advanced Suite Modules (Uniforms, Exams & Phase 3)', caption:'Direct hotkey access to Uniforms & Books Inventory (U), Examination & Marks Card (E), and Auto Payment Reminders.' },
+      { src:'../assets/school/student-profile.jpg', cat:'admissions', catLabel:'Admissions & Family', title:'Student Profile & Sibling Auto-Fill', caption:'Single-screen New Admission capturing SATS/PEN, Sibling Link, Food Fee/Term, 1-Step AM/PM School Bus, Annual Fee & 1–4 Term Split.' },
+      { src:'../assets/school/executive-dashboard.jpg', cat:'admissions', catLabel:'Executive Dashboard', title:'Principal & Management Executive Dashboard', caption:'Live Active Students, Today & Monthly Collection, Overall Recovery %, Total Pending Dues & Grade-Wise drill-down.' },
+      { src:'../assets/school/inventory-live-stock.jpg', cat:'inventory', catLabel:'Uniforms & Books', title:'Uniforms & Books — Live Stock Register', caption:'6 Main Stock Groups (Notebooks, Bags, Shoes, Tie & Belt, Uniform Set, Textbooks) with F5 Issue, F7 Purchase & F9 Grade-Wise Bulk Issue.' },
+      { src:'../assets/school/inventory-grade-books.jpg', cat:'inventory', catLabel:'Uniforms & Books', title:'Textbooks Set — Grade-Wise Sub-Groups', caption:'3-Level smart inventory tree from Nursery, LKG, UKG through Class 1–12 with Enter drill-down to Subject-Wise books.' },
+      { src:'../assets/school/inventory-purchase-register.png', cat:'inventory', catLabel:'Uniforms & Books', title:'Uniforms & Books Stock Purchase Register', caption:'Complete purchase tracking by invoice, supplier, item & value with Ctrl+F search, Enter/F8 Alter & Ctrl+E Excel export.' },
+      { src:'../assets/school/marks-card-printout.png', cat:'exams', catLabel:'Exams & Marks Card', title:'Official A4 Progress Report & Statement of Marks', caption:'Print-ready A4 marks card with Student Profile, SATS & PEN, Grand Total, 99.43%, Grade A+, PASSED WITH DISTINCTION & 2-row Grading Scale.', portrait:true },
+      { src:'../assets/school/marks-entry.jpg', cat:'exams', catLabel:'Exams & Marks Card', title:'Student Examination Marks Entry', caption:'Subject-wise marks entry with automatic Grand Total (696/700), Percentage (99.43%), Grade A+, Result & F7 instant Marks Card print.' },
+      { src:'../assets/school/exams-hub.jpg', cat:'exams', catLabel:'Exams & Marks Card', title:'Examination & Marks Card — Class Students Hub', caption:'Class-wise exam overview with Subjects Entered, Overall %, DISTINCTION status, F9/F10 Promotion & Alt+F9 Transfer School.' },
+      { src:'../assets/school/transport-expense-entry.jpg', cat:'transport', catLabel:'Transport & Mileage', title:'Transport Fleet Expense & Diesel Indent Entry', caption:'Record Driver Salary, Bus Fuel & Diesel, Insurance/Permit & Maintenance with Opening/Closing KM, Litres & F7 Print Diesel Indent.' },
+      { src:'../assets/school/transport-mileage-register.jpg', cat:'transport', catLabel:'Transport & Mileage', title:'Transport Expense & Bus Mileage Register', caption:'Vehicle-wise diesel log with automatic KM Run (400 km) and KM/L mileage (11.43 KM/L), Indent/Bill notes & Ctrl+E Excel export.' }
+    ];
+
     const tabData = {
       fees: {
         kicker: 'FEES, DEMANDS & FAMILY BILLING',
         title: 'From admission to receipt in seconds.',
         desc: 'Link siblings automatically, split recurring fees across 1–4 terms, and check total family dues from any pending report with F4.',
+        shots: [3, 4],
         items: [
           ['Sibling Auto-Fill & Family Linking', 'Auto-fills Parents, Phone, Address, Bus Route/Stop/Vehicle & Pickup/Drop Timings from an existing sibling, with duplicate prevention on Student Name + Father Name + Mobile.'],
           ['Smart 1–4 Term Demand Engine', 'Splits recurring School, Bus & Food fees across 1–4 terms with live per-term preview while keeping Activity/Sports & Admission fees un-split.'],
@@ -653,6 +712,7 @@
         kicker: 'EXAMS, MARKS CARDS & PROMOTION / TC',
         title: 'Marks entry to A4 Marks Card & TC.',
         desc: 'Manage subjects, enter marks with automatic calculations, print 3-theme A4 marks cards, and promote or transfer students safely.',
+        shots: [10, 9, 8],
         items: [
           ['Grade-Wise Exams Hub', 'F4: All Students, F5: Subject Master, F8: Load Default Subjects, and F6: Marks Entry with automatic Total, Percentage %, Grade A+ to F & PASSED WITH DISTINCTION for 75%+.'],
           ['3-Theme Full A4 Marks Card Printout', 'Switch instantly between F5: Royal Navy & Gold, F6: Emerald CBSE, and F7: Burgundy Honors—complete with 2-row Grading Scale and signatures.'],
@@ -664,6 +724,7 @@
         kicker: 'UNIFORMS & BOOKS 3-LEVEL SMART INVENTORY',
         title: 'Size-wise, grade-wise & subject-wise stock.',
         desc: '6 Main Stock Groups under School Uniforms & Books with recursive Enter drill-down and bulk issue tools.',
+        shots: [5, 6, 7],
         items: [
           ['Size-Wise Uniforms & Shoes', 'Track Uniform sizes 22–40 and S–XL plus Shoe Sizes 1–10 accurately down to every item.'],
           ['3-Level Grade → Subject Textbooks', 'Organize Class 1–12 textbooks by Grade and Subject alongside Grade-Wise Notebooks, Bags & Tie/Belt.'],
@@ -675,6 +736,7 @@
         kicker: 'TRANSPORT FLEET, MILEAGE & EXECUTIVE REPORTS',
         title: 'Fleet control and principal-ready reports.',
         desc: 'Track student timings, bus diesel mileage, and 21 branded A4 reports with 1-click Excel exports and native Ctrl+F filtering.',
+        shots: [11, 12, 1],
         items: [
           ['AM/PM Pickup & Drop Timings', 'Configure Route, Stop & Vehicle with Student Pickup & Drop Timings (AM/PM) and track Transport Outstanding with Route & Mobile.'],
           ['Bus Garage & Diesel KM/L Mileage', 'Maintain Bus Maintenance & Diesel Expense Register with automatic KM Run & KM/L calculation plus Diesel Indent/Requisition tracking.'],
@@ -683,6 +745,22 @@
         ]
       }
     };
+
+    function renderTabScreens(indices) {
+      const wrap = document.getElementById('tabScreens');
+      wrap.replaceChildren(...indices.map(idx => {
+        const s = screens[idx];
+        const card = document.createElement('div');
+        card.className = 'tab-shot' + (s.portrait ? ' portrait' : '');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.dataset.lightboxIdx = String(idx);
+        card.innerHTML = `<img src="${s.src}" alt="${s.title}" loading="lazy" /><div class="tab-shot-meta"><b>${s.title}</b><span>Click to zoom full screen ↗</span></div>`;
+        return card;
+      }));
+    }
+
+    renderTabScreens(tabData.fees.shots);
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -706,8 +784,74 @@
           card.append(b, s);
           return card;
         }));
+        renderTabScreens(d.shots);
       });
     });
+
+    // Build 13-screen filterable gallery
+    const galleryGrid = document.getElementById('galleryGrid');
+    galleryGrid.replaceChildren(...screens.map((s, idx) => {
+      const card = document.createElement('article');
+      card.className = 'g-card' + (s.portrait ? ' portrait' : '');
+      card.dataset.cat = s.cat;
+      card.dataset.lightboxIdx = String(idx);
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.innerHTML = `<div class="g-thumb"><img src="${s.src}" alt="${s.title}" loading="lazy" /><span class="g-zoom">Zoom ↗</span></div><div class="g-body"><span class="g-cat">${s.catLabel}</span><h3>${s.title}</h3><p>${s.caption}</p></div>`;
+      return card;
+    }));
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        galleryGrid.querySelectorAll('.g-card').forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.cat !== filter);
+        });
+      });
+    });
+
+    // Lightbox controller
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbCount = document.getElementById('lbCount');
+    let lbIndex = 0;
+
+    function showLightbox(idx) {
+      lbIndex = (idx + screens.length) % screens.length;
+      const s = screens[lbIndex];
+      lbImg.src = s.src;
+      lbImg.alt = s.title;
+      lbTitle.textContent = s.title;
+      lbCaption.textContent = s.caption;
+      lbCount.textContent = `${lbIndex + 1} / ${screens.length}`;
+      lb.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+    function hideLightbox() {
+      lb.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('click', e => {
+      const trigger = e.target.closest('[data-lightbox-idx]');
+      if (trigger) showLightbox(Number(trigger.dataset.lightboxIdx));
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const trigger = document.activeElement && document.activeElement.closest('[data-lightbox-idx]');
+        if (trigger && !lb.classList.contains('show')) { e.preventDefault(); showLightbox(Number(trigger.dataset.lightboxIdx)); return; }
+      }
+      if (!lb.classList.contains('show')) return;
+      if (e.key === 'Escape') hideLightbox();
+      if (e.key === 'ArrowRight') showLightbox(lbIndex + 1);
+      if (e.key === 'ArrowLeft') showLightbox(lbIndex - 1);
+    });
+    document.getElementById('lbClose').addEventListener('click', hideLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => showLightbox(lbIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => showLightbox(lbIndex + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) hideLightbox(); });
 
     document.querySelectorAll('.faq-q').forEach(button => {
       button.addEventListener('click', () => {
